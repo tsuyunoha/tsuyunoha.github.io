@@ -11,9 +11,10 @@
 ```text
 index.html        頁面骨架
 css/style.css     樣式
-js/content.js     所有文字和作品資料，要改內容改這裡
-js/main.js        把文字和作品放到頁面上
-js/farm.js        畫牧場和動物
+js/content.js     所有文字和作品資料（中文和英文），要改內容改這裡
+js/settings.js    記住語言和日夜的選擇
+js/main.js        把文字和作品放到頁面上，處理兩個切換按鈕
+js/farm.js        畫牧場和動物，晚上會開燈
 js/scroll.js      帶彈性的捲動
 images/           作品的操作畫面
 ```

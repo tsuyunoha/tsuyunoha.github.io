@@ -1,5 +1,5 @@
 // 方塊牧場：所有東西都由方塊組成，用等角投影畫成 SVG。
-function drawFarm(svg, label) {
+function drawFarm(svg, night) {
   const W = 24, H = 12, Z = 26; // 一格方塊的半寬、半高、高度
   const point = (x, y, z) => `${((x - y) * W).toFixed(1)},${((x + y) * H - z * Z).toFixed(1)}`;
 
@@ -7,13 +7,19 @@ function drawFarm(svg, label) {
   const shade = (hex, k) => '#' + [1, 3, 5].map(i =>
     Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * k)).toString(16).padStart(2, '0')).join('');
 
+  // 晚上把顏色染上一層深藍
+  const tint = hex => night ? '#' + [[1, 30], [3, 44], [5, 84]].map(([i, blue]) =>
+    Math.round(parseInt(hex.slice(i, i + 2), 16) * .62 + blue * .38).toString(16).padStart(2, '0')).join('') : hex;
+
   const face = (points, color) => `<path d="M${points.join('L')}z" fill="${color}" stroke="${color}" stroke-width=".6"/>`;
 
-  // 方塊：[x, y, z, 寬, 深, 高, 顏色]
-  const cube = ([x, y, z, w, d, h, c]) =>
-    face([point(x, y + d, z), point(x + w, y + d, z), point(x + w, y + d, z + h), point(x, y + d, z + h)], shade(c, .87))
-    + face([point(x + w, y, z), point(x + w, y + d, z), point(x + w, y + d, z + h), point(x + w, y, z + h)], shade(c, .72))
-    + face([point(x, y, z + h), point(x + w, y, z + h), point(x + w, y + d, z + h), point(x, y + d, z + h)], c);
+  // 方塊：[x, y, z, 寬, 深, 高, 顏色, 是否發光]
+  const cube = ([x, y, z, w, d, h, c, glow]) => {
+    const side = k => glow ? c : tint(shade(c, k));
+    return face([point(x, y + d, z), point(x + w, y + d, z), point(x + w, y + d, z + h), point(x, y + d, z + h)], side(.87))
+    + face([point(x + w, y, z), point(x + w, y + d, z), point(x + w, y + d, z + h), point(x + w, y, z + h)], side(.72))
+    + face([point(x, y, z + h), point(x + w, y, z + h), point(x + w, y + d, z + h), point(x, y + d, z + h)], side(1));
+  };
 
   // 由後往前排序，前面的才會蓋住後面的
   const behind = (a, b) => {
@@ -72,12 +78,13 @@ function drawFarm(svg, label) {
   ];
 
   // 牧場裡的東西
-  const RED = '#c4573f', ROOF = '#8a5a3b', TRIM = '#fff4dc';
+  const RED = '#c4573f', ROOF = '#8a5a3b', TRIM = '#fff4dc', LAMP = '#ffd977';
   const barn = [
     [0, 0, 0, 3, 2.6, 1.9, RED],
     ...[0, 1, 2, 3].map(i => [i * .38 - .15, -.15, 1.9 + i * .34, 3.3 - i * .76, 2.9, .34, i % 2 ? ROOF : '#96643f']),
     [1, 2.6, 0, 1, .06, 1.35, TRIM], [1.12, 2.66, 0, .76, .03, 1.22, '#8f3d2c'],
-    [3, .8, .7, .06, .9, .75, TRIM], [3.06, .9, .8, .03, .7, .55, '#5b4636'],
+    [3, .8, .7, .06, .9, .75, TRIM], [3.06, .9, .8, .03, .7, .55, night ? LAMP : '#5b4636', night],
+    [2.3, 2.62, .95, .2, .18, .3, night ? LAMP : '#d9c08c', night],
   ];
   const tree = (h, c) => [
     [.6, .6, 0, .4, .4, h, '#8a5f3e'], [0, 0, h, 1.6, 1.6, .9, c], [.2, .2, h + .9, 1.2, 1.2, .6, shade(c, 1.07)], [.5, .5, h + 1.5, .6, .6, .35, shade(c, 1.13)],
@@ -126,17 +133,20 @@ function drawFarm(svg, label) {
   const draw = cubes => sort(cubes, c => c).map(cube).join('');
   const drawAnimal = cubes => {
     const [x, y, , w, d, h] = bounds(cubes);
-    const shadow = face([point(x, y, 0), point(x + w, y, 0), point(x + w, y + d, 0), point(x, y + d, 0)], '#7da545');
+    const shadow = face([point(x, y, 0), point(x + w, y, 0), point(x + w, y + d, 0), point(x, y + d, 0)], tint('#7da545'));
     const area = [point(x, y, h), point(x + w, y, h), point(x + w, y, 0), point(x + w, y + d, 0), point(x, y + d, 0), point(x, y + d, h)];
     // 透明的感應區不會跟著跳，滑鼠停在邊緣才不會一直閃
     return `<g class="animal">${shadow}<g class="body">${draw(cubes)}</g>
       <path class="area" d="M${area.join('L')}z" fill="transparent"/></g>`;
   };
 
+  // 晚上從窗戶和門燈照到草地上的光
+  const light = night ? [[4.1, 1.8, 2, 1.3], [2.3, 3.7, 1.7, 1.5]].map(([x, y, w, d]) =>
+    `<path d="M${[point(x, y, 0), point(x + w, y, 0), point(x + w, y + d, 0), point(x, y + d, 0)].join('L')}z" fill="${LAMP}" opacity=".3"/>`).join('') : '';
+
   const all = sort([...things.map(c => [c, draw]), ...animals.map(c => [c, drawAnimal])].map(([c, fn]) => ({ c, fn, b: bounds(c) })), t => t.b);
   svg.setAttribute('viewBox', '-275 -84 550 420');
-  svg.setAttribute('aria-label', label);
-  svg.innerHTML = `<path d="M-264 171L0 303l264-132-24 26L0 329l-240-132z" fill="#eadbb9"/>` + ground + fence.map(draw).join('') + all.map(t => t.fn(t.c)).join('');
+  svg.innerHTML = `<path d="M-264 171L0 303l264-132-24 26L0 329l-240-132z" class="shadow"/>` + ground + light + fence.map(draw).join('') + all.map(t => t.fn(t.c)).join('');
 
   for (const animal of svg.querySelectorAll('.animal')) {
     const body = animal.querySelector('.body');

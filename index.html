@@ -10,10 +10,40 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/settings.js"></script>
 </head>
 <body>
 <main>
   <section class="hero band">
+    <div class="sky" aria-hidden="true">
+      <svg class="stars" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMin slice">
+        <path d="M70 60h6v6h-6zM190 118h4v4h-4zM262 44h5v5h-5zM395 92h4v4h-4zM470 30h6v6h-6zM560 128h4v4h-4zM842 34h4v4h-4zM900 104h6v6h-6zM985 52h4v4h-4zM1300 60h6v6h-6zM1366 128h4v4h-4zM1420 176h5v5h-5zM1500 116h4v4h-4zM1552 190h6v6h-6z"/>
+        <path d="M328 60h4v-4h4v4h4v4h-4v4h-4v-4h-4zM1010 130h4v-4h4v4h4v4h-4v4h-4v-4h-4zM1462 84h4v-4h4v4h4v4h-4v4h-4v-4h-4z"/>
+      </svg>
+      <svg class="cloud" viewBox="0 0 120 48"><path d="M20 16h16V4h36v8h24v12h20v20H4V28h16z"/></svg>
+      <svg class="cloud" viewBox="0 0 120 48"><path d="M12 20h20V8h30v8h30v12h20v16H0V28h12z"/></svg>
+      <svg class="cloud" viewBox="0 0 120 48"><path d="M20 16h16V4h36v8h24v12h20v20H4V28h16z"/></svg>
+      <svg class="sun" viewBox="0 0 80 80"><path fill="#f7cf55" d="M35 0h10v10H35zM35 70h10v10H35zM0 35h10v10H0zM70 35h10v10H70zM9 9h9v9H9zM62 9h9v9h-9zM9 62h9v9H9zM62 62h9v9h-9z"/><rect x="17" y="17" width="46" height="46" rx="8" fill="#f9d969"/><path fill="#3d2b1f" d="M29 34h5v8h-5zM46 34h5v8h-5z"/><path d="M35 48q5 5 10 0" fill="none" stroke="#3d2b1f" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg class="moon" viewBox="0 0 80 80"><path fill="#f8e7ae" d="M30 8h26v8H44v8h-8v32h8v8h12v8H30v-8h-8v-8h-8V24h8v-8h8z"/><path d="M20 38q3 4 7 0" fill="none" stroke="#6d5442" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg class="hills" viewBox="0 0 1600 200" preserveAspectRatio="none">
+        <path class="far" d="M0 200V90h110V66h130V44h170v22h120v26h150v24h170V92h130V64h140V38h190v24h130v26h160v112z"/>
+        <path class="near" d="M0 200v-54h160v-20h180v20h200v22h260v-18h220v-22h200v18h170v-20h210v74z"/>
+      </svg>
+    </div>
+    <div class="tools">
+      <button id="language" type="button"></button>
+      <button id="mode" type="button" role="switch">
+        <svg viewBox="0 0 76 40" aria-hidden="true">
+          <rect class="track" width="76" height="40" rx="20"/>
+          <path class="tiny-cloud" d="M48 17h5v-4h10v4h6v9H43v-5h5z"/>
+          <path class="tiny-stars" d="M13 11h4v4h-4zM25 18h3v3h-3zM14 26h3v3h-3z"/>
+          <g class="knob">
+            <g class="knob-sun"><path fill="#f0b93a" d="M17 3h6v4h-6zM17 33h6v4h-6zM3 17h4v6H3zM33 17h4v6h-4z"/><rect x="7" y="7" width="26" height="26" rx="7" fill="#f9d969"/><path fill="#3d2b1f" d="M14 16h3v5h-3zM23 16h3v5h-3z"/><path d="M17 25q3 3 6 0" fill="none" stroke="#3d2b1f" stroke-width="2" stroke-linecap="round"/></g>
+            <g class="knob-moon"><rect x="6" y="6" width="28" height="28" rx="8" fill="#f8e7ae"/><path fill="#e3cd86" d="M26 10h4v4h-4zM10 26h3v3h-3z"/><path d="M12 19q2 3 5 0M22 19q2 3 5 0" fill="none" stroke="#6d5442" stroke-width="2" stroke-linecap="round"/><path fill="#6d5442" d="M18 25h3v2h-3z"/></g>
+          </g>
+        </svg>
+      </button>
+    </div>
     <div class="intro">
       <h1>tsuyunoha<svg class="leaf" viewBox="0 0 64 60" aria-hidden="true">
         <path d="M4 42C4 18 26 6 60 6 60 34 44 54 20 52 10 51 4 48 4 42z" fill="#86b84e"/>
@@ -45,7 +75,7 @@
       <h2 data-text="aboutTitle"></h2>
       <div id="about-text"></div>
     </div>
-    <div>
+    <div class="contact">
       <h2 data-text="contactTitle"></h2>
       <p data-text="contactLead"></p>
       <dl>
