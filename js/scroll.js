@@ -1,0 +1,49 @@
+// 柔順地捲到指定區塊：像彈簧一樣稍微超過，再彈回來
+const main = document.querySelector('main');
+let frame;
+
+function stopScroll() {
+  cancelAnimationFrame(frame);
+  main.style.transform = '';
+}
+
+function springTo(section) {
+  stopScroll();
+  const bottom = document.documentElement.scrollHeight - innerHeight;
+  const start = scrollY;
+  const end = Math.min(start + section.getBoundingClientRect().top, bottom);
+  const distance = end - start;
+  if (Math.abs(distance) < 1) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo(0, end);
+
+  // 不管捲多遠，都只超過約 32px
+  const overshoot = Math.log(Math.min(.15, 32 / Math.abs(distance)));
+  const damping = -overshoot / Math.hypot(Math.PI, overshoot);
+  const speed = 6.5;
+  const wave = speed * Math.sqrt(1 - damping ** 2);
+  let began;
+
+  frame = requestAnimationFrame(function step(now) {
+    began ??= now;
+    const t = (now - began) / 1000;
+    const left = Math.exp(-damping * speed * t) * (Math.cos(wave * t) + damping * speed / wave * Math.sin(wave * t));
+    if (t > 1.6) {
+      main.style.transform = '';
+      return scrollTo(0, end);
+    }
+    const y = end - distance * left;
+    scrollTo(0, y);
+    // 頁面已經到底、不能再捲時，改成移動內容來做出回彈
+    main.style.transform = y > bottom ? `translateY(${bottom - y}px)` : '';
+    frame = requestAnimationFrame(step);
+  });
+}
+
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    springTo(document.querySelector(link.hash));
+  });
+}
+// 捲到一半時，使用者自己捲動就停下來
+for (const type of ['wheel', 'touchstart', 'keydown']) addEventListener(type, stopScroll, { passive: true });

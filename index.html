@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tsuyunoha 作品集</title>
+<meta name="description" content="軟體工程師 tsuyunoha 的作品集：Ruby on Rails 網站與 Python 桌面工具。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2386b84e' d='M3 21C3 9 14 3 29 4c0 14-7 24-19 23-4 0-7-2-7-6z'/%3E%3Ccircle cx='14' cy='17' r='5' fill='%23d9f1f6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <section class="hero band">
+    <div class="intro">
+      <h1>tsuyunoha<svg class="leaf" viewBox="0 0 64 60" aria-hidden="true">
+        <path d="M4 42C4 18 26 6 60 6 60 34 44 54 20 52 10 51 4 48 4 42z" fill="#86b84e"/>
+        <path d="M4 42C4 18 26 6 60 6 44 16 24 28 8 49 5 47 4 45 4 42z" fill="#a3cb66"/>
+        <path d="M8 49C24 28 42 16 58 7" fill="none" stroke="#5f8f45" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="35" cy="35" r="8" fill="#d9f1f6"/><path d="M29 38a7 7 0 0 0 11 2" fill="none" stroke="#8fc4d2" stroke-width="2.5" stroke-linecap="round"/><circle cx="32.5" cy="32" r="2.2" fill="#fff"/>
+        <circle cx="19" cy="45" r="4" fill="#d9f1f6"/><circle cx="17.8" cy="43.5" r="1.2" fill="#fff"/>
+      </svg></h1>
+      <p class="role" data-text="role"></p>
+      <p data-text="intro"></p>
+      <p class="links">
+        <a class="button" href="#works" data-text="seeWorks"></a>
+        <a href="https://github.com/tsuyunoha">GitHub</a>
+        <a class="small" href="#about" data-text="aboutTitle"></a>
+      </p>
+    </div>
+    <svg id="farm" role="img"></svg>
+  </section>
+
+  <section id="works" class="band">
+    <h2 data-text="worksTitle"></h2>
+    <div id="work-list"></div>
+    <p class="note"><span data-text="notesLead"></span> <a href="https://tsuyunoha.github.io/shared-notes/" data-text="notesLink"></a></p>
+    <p class="demo-note" data-text="demoNote"></p>
+  </section>
+
+  <section id="about" class="band">
+    <div>
+      <h2 data-text="aboutTitle"></h2>
+      <div id="about-text"></div>
+    </div>
+    <div>
+      <h2 data-text="contactTitle"></h2>
+      <p data-text="contactLead"></p>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:tsuyunoha.x@gmail.com">tsuyunoha.x@gmail.com</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/tsuyunoha">github.com/tsuyunoha</a></dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<script src="js/content.js"></script>
+<script src="js/farm.js"></script>
+<script src="js/main.js"></script>
+<script src="js/scroll.js"></script>
+</body>
+</html>
