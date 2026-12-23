@@ -7,7 +7,11 @@ const CONTENT = {
     backToTop: '返回頂部',
     modeLabel: '夜晚模式',
     role: '軟體工程師',
-    intro: '我是從用 Ruby on Rails 做網站開始的，現在大多用 Python 搭配 AI。平常遇到什麼麻煩事，就自己寫個小工具來解決。',
+    // 一句一行
+    intro: [
+      '我從 Ruby on Rails 網站做起，現在大多用 Python 搭配 AI。',
+      '平常遇到什麼麻煩事，就自己動手寫個小工具來解決。',
+    ],
     seeWorks: '看作品',
     farmLabel: '方塊風格的小牧場，有牛、羊、小豬和雞',
 
@@ -93,7 +97,11 @@ const CONTENT = {
     backToTop: 'Back to top',
     modeLabel: 'Night mode',
     role: 'Software engineer',
-    intro: 'I got started making websites with Ruby on Rails. These days it’s mostly Python, with help from AI. When something bugs me, I build a little tool to fix it.',
+    intro: [
+      'I got started making websites with Ruby on Rails.',
+      'These days it’s mostly Python, with help from AI.',
+      'When something bugs me, I build a little tool to fix it.',
+    ],
     seeWorks: 'See my work',
     farmLabel: 'A small blocky farm with a cow, sheep, a pig and chickens',
 

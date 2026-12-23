@@ -16,6 +16,7 @@ function showLanguage() {
   page.lang = text.htmlLang;
   document.title = text.title;
   for (const el of document.querySelectorAll('[data-text]')) el.textContent = text[el.dataset.text];
+  document.getElementById('intro').innerHTML = text.intro.map(line => `<span>${line}</span>`).join('');
   document.getElementById('about-text').innerHTML = text.about.map(p => `<p>${p}</p>`).join('');
   document.getElementById('work-list').innerHTML = text.works.map(work => `
     <article>

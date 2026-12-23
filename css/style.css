@@ -52,12 +52,14 @@ h2 { font-size: 34px; }
 a { color: var(--wood); font-weight: 500; text-underline-offset: 4px; }
 a:focus-visible { outline: 3px solid var(--wood); outline-offset: 4px; border-radius: 4px; }
 
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: 16px; padding-block: 56px 40px; position: relative; }
+.hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-items: center; gap: 16px; padding-block: 56px 40px; position: relative; }
 .hero > :not(.sky, .tools) { position: relative; }
 .intro { display: grid; gap: 14px; }
 h1 { font-size: clamp(42px, 5vw, 80px); white-space: nowrap; text-indent: .012em; }
 .leaf { width: .68em; height: .64em; margin-left: .1em; vertical-align: .32em; }
 .role { font-size: 24px; font-weight: 500; color: var(--wood); }
+/* 一句一行；放不下時在逗號或空格處換行，不拆開詞 */
+#intro span { display: block; text-wrap: balance; word-break: keep-all; }
 .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; margin-top: 10px; }
 .small { font-size: 15px; }
 .button { background: var(--wood); color: var(--on-wood); padding: 9px 24px; border-radius: 10px; text-decoration: none; }
