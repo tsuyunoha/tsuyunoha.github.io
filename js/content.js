@@ -3,10 +3,10 @@ const CONTENT = {
   zh: {
     htmlLang: 'zh-Hant',
     title: 'tsuyunoha 作品集',
-    switchLanguage: 'English',
+    switchLanguage: '切換成英文',
     modeLabel: '夜晚模式',
     role: '軟體工程師',
-    intro: '我從 Ruby on Rails 網站起步，現在主要用 Python 搭配 AI，把日常遇到的麻煩做成好用的工具。',
+    intro: '我是從用 Ruby on Rails 做網站開始的，現在大多用 Python 搭配 AI。平常遇到什麼麻煩事，就自己寫個小工具來解決。',
     seeWorks: '看作品',
     farmLabel: '方塊風格的小牧場，有牛、羊、小豬和雞',
 
@@ -88,10 +88,10 @@ const CONTENT = {
   en: {
     htmlLang: 'en',
     title: 'tsuyunoha | Portfolio',
-    switchLanguage: '中文',
+    switchLanguage: 'Switch to Chinese',
     modeLabel: 'Night mode',
     role: 'Software engineer',
-    intro: 'I started out building websites with Ruby on Rails. These days I mostly work in Python, with AI, turning everyday annoyances into handy tools.',
+    intro: 'I got started making websites with Ruby on Rails. These days it’s mostly Python, with help from AI. When something bugs me, I build a little tool to fix it.',
     seeWorks: 'See my work',
     farmLabel: 'A small blocky farm with a cow, sheep, a pig and chickens',
 

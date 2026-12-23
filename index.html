@@ -13,6 +13,15 @@
 <script src="js/settings.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 64 60">
+    <path d="M4 42C4 18 26 6 60 6 60 34 44 54 20 52 10 51 4 48 4 42z" fill="#86b84e"/>
+    <path d="M4 42C4 18 26 6 60 6 44 16 24 28 8 49 5 47 4 45 4 42z" fill="#a3cb66"/>
+    <path d="M8 49C24 28 42 16 58 7" fill="none" stroke="#5f8f45" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="35" cy="35" r="8" fill="#d9f1f6"/><path d="M29 38a7 7 0 0 0 11 2" fill="none" stroke="#8fc4d2" stroke-width="2.5" stroke-linecap="round"/><circle cx="32.5" cy="32" r="2.2" fill="#fff"/>
+    <circle cx="19" cy="45" r="4" fill="#d9f1f6"/><circle cx="17.8" cy="43.5" r="1.2" fill="#fff"/>
+  </symbol>
+</svg>
 <main>
   <section class="hero band">
     <div class="sky" aria-hidden="true">
@@ -31,7 +40,19 @@
       </svg>
     </div>
     <div class="tools">
-      <button id="language" type="button"></button>
+      <button id="language" type="button">
+        <svg viewBox="0 0 76 40" aria-hidden="true">
+          <rect class="track" width="76" height="40" rx="20"/>
+          <text class="other-en" x="55" y="25">EN</text>
+          <text class="other-zh" x="21" y="25.5">中</text>
+          <g class="knob">
+            <path fill="#5f8f45" d="M19 3h2v5h-2z"/><path fill="#86b84e" d="M21 1h7v4h-7z"/><path fill="#6d9a3f" d="M12 2h7v3h-7z"/>
+            <rect x="6" y="7" width="28" height="27" rx="8" fill="#fffdf6"/>
+            <text class="now-zh" x="20" y="26">中</text>
+            <text class="now-en" x="20" y="25.5">EN</text>
+          </g>
+        </svg>
+      </button>
       <button id="mode" type="button" role="switch">
         <svg viewBox="0 0 76 40" aria-hidden="true">
           <rect class="track" width="76" height="40" rx="20"/>
@@ -45,13 +66,7 @@
       </button>
     </div>
     <div class="intro">
-      <h1>tsuyunoha<svg class="leaf" viewBox="0 0 64 60" aria-hidden="true">
-        <path d="M4 42C4 18 26 6 60 6 60 34 44 54 20 52 10 51 4 48 4 42z" fill="#86b84e"/>
-        <path d="M4 42C4 18 26 6 60 6 44 16 24 28 8 49 5 47 4 45 4 42z" fill="#a3cb66"/>
-        <path d="M8 49C24 28 42 16 58 7" fill="none" stroke="#5f8f45" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="35" cy="35" r="8" fill="#d9f1f6"/><path d="M29 38a7 7 0 0 0 11 2" fill="none" stroke="#8fc4d2" stroke-width="2.5" stroke-linecap="round"/><circle cx="32.5" cy="32" r="2.2" fill="#fff"/>
-        <circle cx="19" cy="45" r="4" fill="#d9f1f6"/><circle cx="17.8" cy="43.5" r="1.2" fill="#fff"/>
-      </svg></h1>
+      <h1>tsuyunoha<svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg></h1>
       <p class="role" data-text="role"></p>
       <p data-text="intro"></p>
       <p class="links">
@@ -76,6 +91,7 @@
       <div id="about-text"></div>
     </div>
     <div class="contact">
+      <svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg>
       <h2 data-text="contactTitle"></h2>
       <p data-text="contactLead"></p>
       <dl>

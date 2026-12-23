@@ -13,6 +13,9 @@
   --grass: #a9cf6d;
   --line: #e0cfa8;
   --shadow: rgb(61 43 31 / .13);
+  --board: #e0b27c;
+  --board-line: #c99660;
+  --post: #a8754a;
 }
 /* 夜晚 */
 :root[data-mode="night"] {
@@ -29,6 +32,9 @@
   --grass: #24443f;
   --line: #4a587a;
   --shadow: rgb(6 10 26 / .4);
+  --board: #5e4334;
+  --board-line: #4a3428;
+  --post: #3f2c22;
 }
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--grass); }
@@ -39,7 +45,7 @@ body {
   font: 17px/1.75 'Chiron GoRound TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   overflow-x: clip;
 }
-.band { padding-inline: max(20px, 4vw, calc((100% - 1480px) / 2)); }
+.band { padding-inline: max(20px, 4vw, calc((100% - 1280px) / 2)); }
 h1, h2, h3, p, dl, dd { margin: 0; }
 h1, h2, h3 { font-weight: 800; line-height: 1.2; }
 h2 { font-size: 34px; }
@@ -50,7 +56,7 @@ a:focus-visible { outline: 3px solid var(--wood); outline-offset: 4px; border-ra
 .hero > :not(.sky, .tools) { position: relative; }
 .intro { display: grid; gap: 14px; }
 h1 { font-size: clamp(42px, 5vw, 80px); white-space: nowrap; }
-.leaf { width: .68em; margin-left: .1em; vertical-align: .32em; }
+.leaf { width: .68em; height: .64em; margin-left: .1em; vertical-align: .32em; }
 .role { font-size: 24px; font-weight: 500; color: var(--wood); }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 10px; }
 .small { font-size: 15px; }
@@ -72,18 +78,26 @@ h1 { font-size: clamp(42px, 5vw, 80px); white-space: nowrap; }
 :root[data-mode="day"] :is(.stars, .moon, .tiny-stars, .knob-moon),
 :root[data-mode="night"] :is(.cloud, .sun, .tiny-cloud, .knob-sun) { display: none; }
 
-.tools { position: absolute; z-index: 1; top: 16px; right: max(20px, 4vw, calc((100% - 1480px) / 2)); display: flex; align-items: center; gap: 12px; }
-.tools button { font: inherit; cursor: pointer; }
+.tools { position: absolute; z-index: 1; top: 16px; right: max(20px, 4vw, calc((100% - 1280px) / 2)); display: flex; align-items: center; gap: 12px; }
+.tools button { cursor: pointer; }
 .tools button:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
-#language { min-height: 40px; padding: 0 16px; border: 2px solid var(--wood); border-radius: 20px; background: var(--paper); color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1; }
-#mode { padding: 0; border: 0; border-radius: 20px; background: none; }
-#mode svg { display: block; width: 76px; height: 40px; }
-.track { fill: #a9d8e6; }
+/* 語言和日夜是同一套開關 */
+.tools button { padding: 0; border: 0; border-radius: 20px; background: none; }
+.tools svg { display: block; width: 76px; height: 40px; }
+.tools text { font-size: 14px; font-weight: 800; text-anchor: middle; fill: #3d2b1f; }
+.tools .now-zh, .tools .other-zh { font-size: 16px; }
+#mode .track { fill: #a9d8e6; }
+#language .track { fill: #b9d98a; }
 .tiny-cloud { fill: #fffdf6; }
 .tiny-stars { fill: #f8e7ae; }
 .knob { transition: transform .25s ease-out; }
-:root[data-mode="night"] .track { fill: #46568a; }
-:root[data-mode="night"] .knob { transform: translateX(36px); }
+:root[data-mode="night"] #mode .track { fill: #46568a; }
+:root[data-mode="night"] #language .track { fill: #3f6b55; }
+:root[data-mode="night"] :is(.other-zh, .other-en) { fill: #f8efdc; }
+:root[data-mode="night"] #mode .knob,
+:root[data-language="en"] #language .knob { transform: translateX(36px); }
+:root[data-language="zh"] :is(.now-en, .other-zh),
+:root[data-language="en"] :is(.now-zh, .other-en) { display: none; }
 
 #farm { display: block; width: 100%; height: auto; }
 .animal { cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -99,46 +113,56 @@ h1 { font-size: clamp(42px, 5vw, 80px); white-space: nowrap; }
   .knob { transition: none; }
 }
 
-#works { background: var(--straw); padding-block: 56px; }
-#work-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; margin-top: 28px; }
+#works { background: var(--straw); padding-block: 28px 48px; }
+#work-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 18px; }
 /* 每張卡片都是同樣五列：畫面、名稱、介紹、連結、技術，同一排的卡片會對齊 */
 article {
   display: grid;
   grid-row: span 5;
   grid-template-rows: subgrid;
-  row-gap: 10px;
-  padding-bottom: 20px;
+  row-gap: 6px;
+  padding-bottom: 16px;
+  font-size: 16px;
+  line-height: 1.6;
   background: var(--paper);
   border-radius: 16px;
   box-shadow: 0 5px 0 var(--line);
   overflow: hidden;
 }
-article > :not(picture) { margin-inline: 20px; }
+article > :not(picture) { margin-inline: 16px; }
 article img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
-h3 { font-size: 22px; margin-top: 8px; }
-.work-links { display: flex; flex-wrap: wrap; gap: 0 20px; align-content: start; }
-.work-links a { padding-block: 5px; }
+h3 { font-size: 20px; margin-top: 8px; }
+.work-links { display: flex; flex-wrap: wrap; gap: 0 14px; align-content: start; font-size: 15px; }
+.work-links a { padding-block: 4px; }
 .tags { display: flex; flex-wrap: wrap; align-content: start; gap: 4px; margin-block: 0; padding: 0; list-style: none; }
-.tags li { padding: 0 8px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; line-height: 1.65; color: var(--soft); }
-.note { margin-top: 40px; }
+.tags li { padding: 0 7px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; line-height: 1.65; color: var(--soft); }
+.note { margin-top: 32px; }
 .demo-note { margin-top: 6px; font-size: 14px; color: var(--soft); }
 
-#about { background: var(--grass); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 40px 64px; padding-block: 56px 64px; }
+#about { background: var(--grass); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 40px 64px; padding-block: 56px 0; }
 #about h2 { margin-bottom: 18px; }
 #about p + p { margin-top: 14px; }
-#about-text { font-size: 18px; max-width: 42em; }
-.contact { padding: 28px 32px; background: var(--paper); border-radius: 16px; box-shadow: 0 5px 0 var(--shadow); }
+#about-text { font-size: 18px; max-width: 42em; padding-bottom: 56px; }
+/* 聯絡方式是立在草地上的木牌，兩根木樁一直插到最底下 */
+.contact {
+  position: relative;
+  margin-bottom: 64px;
+  padding: 24px 36px 16px;
+  background: var(--board);
+  border-radius: 10px;
+  box-shadow: 0 6px 0 var(--post);
+}
+.contact::before, .contact::after { content: ""; position: absolute; top: 100%; width: 22px; height: 64px; background: var(--post); }
+.contact::before { left: 14%; }
+.contact::after { right: 14%; }
+.contact .leaf { position: absolute; right: 22px; top: -20px; width: 64px; height: 60px; margin: 0; }
+.contact a { color: var(--ink); }
+/* 每一項是一塊木板，中間隔一條縫 */
+.contact dt { margin: 16px -36px 0; padding: 12px 36px 0; border-top: 3px solid var(--board-line); }
 dl { margin-top: 18px; }
 dt { font-size: 15px; }
 dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
 
-@media (min-width: 1600px) {
-  body { font-size: 18px; }
-  h2 { font-size: 38px; }
-  h3 { font-size: 24px; }
-  .tags li { font-size: 14px; }
-  #about-text { font-size: 20px; }
-}
 /* 畫面較窄時，太陽、月亮和星星排在最上面一列，不擋到文字 */
 @media (max-width: 1100px) {
   .hero { padding-top: 84px; }
@@ -155,7 +179,9 @@ dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
   .hero { padding-bottom: 28px; }
   .links { column-gap: 18px; }
   .hills { height: 20%; }
-  .contact { padding: 24px 20px; }
-  #works, #about { padding-block: 48px; }
+  #about { row-gap: 0; }
+  .contact { padding-inline: 24px; }
+  .contact dt { margin-inline: -24px; padding-inline: 24px; }
+  #about { padding-top: 40px; }
   h2 { font-size: 30px; }
 }

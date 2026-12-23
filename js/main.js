@@ -27,8 +27,8 @@ function showLanguage() {
       <ul class="tags">${work.tech.map(name => `<li>${name}</li>`).join('')}</ul>
     </article>`).join('');
   farm.setAttribute('aria-label', text.farmLabel);
-  languageButton.textContent = text.switchLanguage;
-  languageButton.lang = page.dataset.language === 'zh' ? 'en' : 'zh-Hant';
+  languageButton.setAttribute('aria-label', text.switchLanguage);
+  languageButton.title = text.switchLanguage;
   modeButton.setAttribute('aria-label', text.modeLabel);
   modeButton.title = text.modeLabel;
 }
