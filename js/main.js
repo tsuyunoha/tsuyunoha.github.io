@@ -2,6 +2,7 @@ const page = document.documentElement;
 const farm = document.getElementById('farm');
 const languageButton = document.getElementById('language');
 const modeButton = document.getElementById('mode');
+const topButton = document.getElementById('back-to-top');
 
 // 會動的畫面另有一張靜止圖，給系統設定「減少動態效果」的人看
 const picture = (work, text) => `
@@ -31,6 +32,8 @@ function showLanguage() {
   languageButton.title = text.switchLanguage;
   modeButton.setAttribute('aria-label', text.modeLabel);
   modeButton.title = text.modeLabel;
+  topButton.setAttribute('aria-label', text.backToTop);
+  topButton.title = text.backToTop;
 }
 
 function showMode() {

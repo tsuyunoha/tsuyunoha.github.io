@@ -4,6 +4,7 @@ const CONTENT = {
     htmlLang: 'zh-Hant',
     title: 'tsuyunoha 作品集',
     switchLanguage: '切換成英文',
+    backToTop: '返回頂部',
     modeLabel: '夜晚模式',
     role: '軟體工程師',
     intro: '我是從用 Ruby on Rails 做網站開始的，現在大多用 Python 搭配 AI。平常遇到什麼麻煩事，就自己寫個小工具來解決。',
@@ -79,7 +80,7 @@ const CONTENT = {
     about: [
       '我用 Ruby on Rails 做出第一個完整的網站，從購物車、訂單流程到部署都自己完成。之後開始用 AI 協作開發，多半是用 Python 做出解決自己需求的工具。',
       '我也經營中文遊戲資料站約五年，資料由自己蒐集、整理、校對後才發布。',
-      '我不限定程式語言，願意依工作需要學習新的技術。',
+      '我還有很多要學的地方。遇到不熟的技術，會用 AI 幫忙查資料和實作，一步一步把需要的東西做出來。',
     ],
     contactTitle: '聯絡我',
     contactLead: '正在尋找軟體工程師的工作，歡迎來信。',
@@ -89,6 +90,7 @@ const CONTENT = {
     htmlLang: 'en',
     title: 'tsuyunoha | Portfolio',
     switchLanguage: 'Switch to Chinese',
+    backToTop: 'Back to top',
     modeLabel: 'Night mode',
     role: 'Software engineer',
     intro: 'I got started making websites with Ruby on Rails. These days it’s mostly Python, with help from AI. When something bugs me, I build a little tool to fix it.',
@@ -164,7 +166,7 @@ const CONTENT = {
     about: [
       'I built my first complete website with Ruby on Rails, handling everything from the shopping cart and order flow to deployment. Since then I have been developing with AI, mostly making Python tools that solve my own problems.',
       'I have also run a Chinese-language game reference site for about five years, collecting, organizing and proofreading the material myself before publishing it.',
-      'I am not tied to any one programming language and am happy to learn whatever the job needs.',
+      'I still have a lot to learn. When I run into something unfamiliar, I use AI to help me look things up and try them out, and work step by step until it does what’s needed.',
     ],
     contactTitle: 'Contact',
     contactLead: 'I am looking for a software engineering job. Feel free to email me.',

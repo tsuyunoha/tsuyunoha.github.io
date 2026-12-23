@@ -33,8 +33,9 @@ function springTo(section) {
     }
     const y = end - distance * left;
     scrollTo(0, y);
-    // 頁面已經到底、不能再捲時，改成移動內容來做出回彈
-    main.style.transform = y > bottom ? `translateY(${bottom - y}px)` : '';
+    // 頁面已經到頂或到底、不能再捲時，改成移動內容來做出回彈
+    const beyond = y - Math.max(0, Math.min(y, bottom));
+    main.style.transform = beyond ? `translateY(${-beyond}px)` : '';
     frame = requestAnimationFrame(step);
   });
 }
@@ -45,5 +46,15 @@ for (const link of document.querySelectorAll('a[href^="#"]')) {
     springTo(document.querySelector(link.hash));
   });
 }
+// 離開最上面以後才出現返回頂部的按鈕；手機上往下讀時先收起來，不擋到內容
+let lastY = scrollY;
+function showTopButton() {
+  const atBottom = scrollY > document.documentElement.scrollHeight - innerHeight - 20;
+  const reading = matchMedia('(max-width: 640px)').matches && scrollY >= lastY && !atBottom;
+  document.getElementById('back-to-top').classList.toggle('show', scrollY > 300 && !reading);
+  lastY = scrollY;
+}
+addEventListener('scroll', showTopButton, { passive: true });
+showTopButton();
 // 捲到一半時，使用者自己捲動就停下來
 for (const type of ['wheel', 'touchstart', 'keydown']) addEventListener(type, stopScroll, { passive: true });

@@ -23,7 +23,7 @@
   </symbol>
 </svg>
 <main>
-  <section class="hero band">
+  <section id="top" class="hero band">
     <div class="sky" aria-hidden="true">
       <svg class="stars" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMin slice">
         <path d="M70 60h6v6h-6zM190 118h4v4h-4zM262 44h5v5h-5zM395 92h4v4h-4zM470 30h6v6h-6zM560 128h4v4h-4zM842 34h4v4h-4zM900 104h6v6h-6zM985 52h4v4h-4zM1300 60h6v6h-6zM1366 128h4v4h-4zM1420 176h5v5h-5zM1500 116h4v4h-4zM1552 190h6v6h-6z"/>
@@ -43,13 +43,13 @@
       <button id="language" type="button">
         <svg viewBox="0 0 76 40" aria-hidden="true">
           <rect class="track" width="76" height="40" rx="20"/>
-          <text class="other-en" x="55" y="25">EN</text>
-          <text class="other-zh" x="21" y="25.5">中</text>
+          <text class="other-en" x="56" y="25">EN</text>
+          <text class="other-zh" x="20" y="26">中</text>
           <g class="knob">
-            <path fill="#5f8f45" d="M19 3h2v5h-2z"/><path fill="#86b84e" d="M21 1h7v4h-7z"/><path fill="#6d9a3f" d="M12 2h7v3h-7z"/>
-            <rect x="6" y="7" width="28" height="27" rx="8" fill="#fffdf6"/>
+            <path fill="#5f8f45" d="M19 2h2v5h-2z"/><path fill="#86b84e" d="M21 1h6v3h-6z"/><path fill="#6d9a3f" d="M13 2h6v3h-6z"/>
+            <rect x="6" y="6" width="28" height="28" rx="8" fill="#fffdf6"/>
             <text class="now-zh" x="20" y="26">中</text>
-            <text class="now-en" x="20" y="25.5">EN</text>
+            <text class="now-en" x="20" y="25">EN</text>
           </g>
         </svg>
       </button>
@@ -101,6 +101,13 @@
     </div>
   </section>
 </main>
+<a id="back-to-top" href="#top">
+  <svg viewBox="0 0 48 56" aria-hidden="true">
+    <path fill="#5f8f45" d="M23 4h3v7h-3z"/><path fill="#86b84e" d="M26 1h10v5H26z"/><path fill="#6d9a3f" d="M13 3h10v4H13z"/>
+    <rect class="block-side" y="12" width="48" height="44" rx="12"/><rect class="block" y="9" width="48" height="43" rx="12"/>
+    <path class="arrow" d="M21 20h6v4h4v4h4v5h-6v-4h-2v13h-6V29h-2v4h-6v-5h4v-4h4z"/>
+  </svg>
+</a>
 
 <script src="js/content.js"></script>
 <script src="js/farm.js"></script>

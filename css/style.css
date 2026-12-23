@@ -55,10 +55,10 @@ a:focus-visible { outline: 3px solid var(--wood); outline-offset: 4px; border-ra
 .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: 16px; padding-block: 56px 40px; position: relative; }
 .hero > :not(.sky, .tools) { position: relative; }
 .intro { display: grid; gap: 14px; }
-h1 { font-size: clamp(42px, 5vw, 80px); white-space: nowrap; }
+h1 { font-size: clamp(42px, 5vw, 80px); white-space: nowrap; text-indent: .012em; }
 .leaf { width: .68em; height: .64em; margin-left: .1em; vertical-align: .32em; }
 .role { font-size: 24px; font-weight: 500; color: var(--wood); }
-.links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 10px; }
+.links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; margin-top: 10px; }
 .small { font-size: 15px; }
 .button { background: var(--wood); color: var(--on-wood); padding: 9px 24px; border-radius: 10px; text-decoration: none; }
 
@@ -82,7 +82,7 @@ h1 { font-size: clamp(42px, 5vw, 80px); white-space: nowrap; }
 .tools button { cursor: pointer; }
 .tools button:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
 /* 語言和日夜是同一套開關 */
-.tools button { padding: 0; border: 0; border-radius: 20px; background: none; }
+.tools button { font-family: inherit; padding: 0; border: 0; border-radius: 20px; background: none; }
 .tools svg { display: block; width: 76px; height: 40px; }
 .tools text { font-size: 14px; font-weight: 800; text-anchor: middle; fill: #3d2b1f; }
 .tools .now-zh, .tools .other-zh { font-size: 16px; }
@@ -140,6 +140,7 @@ h3 { font-size: 20px; margin-top: 8px; }
 .demo-note { margin-top: 6px; font-size: 14px; color: var(--soft); }
 
 #about { background: var(--grass); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 40px 64px; padding-block: 56px 0; }
+#about { box-shadow: 0 40px 0 var(--grass); } /* 捲到底回彈時，下面露出來的也是草地 */
 #about h2 { margin-bottom: 18px; }
 #about p + p { margin-top: 14px; }
 #about-text { font-size: 18px; max-width: 42em; padding-bottom: 56px; }
@@ -163,6 +164,13 @@ dl { margin-top: 18px; }
 dt { font-size: 15px; }
 dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
 
+#back-to-top { position: fixed; z-index: 2; right: 24px; bottom: 20px; visibility: hidden; -webkit-tap-highlight-color: transparent; }
+#back-to-top.show { visibility: visible; }
+#back-to-top svg { display: block; width: 48px; height: 56px; }
+.block { fill: var(--wood); }
+.block-side { fill: var(--shadow); }
+.arrow { fill: var(--on-wood); }
+
 /* 畫面較窄時，太陽、月亮和星星排在最上面一列，不擋到文字 */
 @media (max-width: 1100px) {
   .hero { padding-top: 84px; }
@@ -184,4 +192,5 @@ dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
   .contact dt { margin-inline: -24px; padding-inline: 24px; }
   #about { padding-top: 40px; }
   h2 { font-size: 30px; }
+  #back-to-top { right: 12px; bottom: 4px; }
 }
