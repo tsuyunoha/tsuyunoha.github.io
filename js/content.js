@@ -16,12 +16,22 @@ const CONTENT = {
     farmLabel: '方塊風格的小牧場，有牛、羊、小豬和雞',
 
     worksTitle: '作品',
+    online: '線上使用',
     source: '原始碼',
     download: '下載 Windows 版',
     video: '操作影片',
     imageLabel: '操作畫面',
-    demoNote: '操作畫面中的商品、影片、漫畫和角色，都是為了展示而製作的素材。',
+    demoNote: '操作畫面中的商品、影片、漫畫、小說和角色，都是為了展示而製作的素材。',
     works: [
+      {
+        image: 'reader',
+        animated: true,
+        name: 'Ho-Kua-Book 好看冊',
+        text: '電腦和手機都能用的輕小說閱讀器。閱讀進度會自動同步，在電腦看到一半，拿起手機就能接著看，沒有網路也能閱讀。',
+        tech: ['JavaScript', 'IndexedDB', 'GitHub API'],
+        online: 'https://tsuyunoha.github.io/novel-reader/',
+        source: 'https://github.com/tsuyunoha/novel-reader',
+      },
       {
         image: 'store',
         animated: true,
@@ -106,12 +116,22 @@ const CONTENT = {
     farmLabel: 'A small blocky farm with a cow, sheep, a pig and chickens',
 
     worksTitle: 'Work',
+    online: 'Open the app',
     source: 'Source code',
     download: 'Download for Windows',
     video: 'Demo video',
     imageLabel: 'screen recording',
-    demoNote: 'The products, videos, comics and characters shown on screen were made for these demos.',
+    demoNote: 'The products, videos, comics, novels and characters shown on screen were made for these demos.',
     works: [
+      {
+        image: 'reader',
+        animated: true,
+        name: 'Ho-Kua-Book',
+        text: 'A light novel reader for both computers and phones. Your reading progress syncs automatically, so you can stop on one device and pick up on the other. It works offline too.',
+        tech: ['JavaScript', 'IndexedDB', 'GitHub API'],
+        online: 'https://tsuyunoha.github.io/novel-reader/',
+        source: 'https://github.com/tsuyunoha/novel-reader',
+      },
       {
         image: 'store',
         animated: true,

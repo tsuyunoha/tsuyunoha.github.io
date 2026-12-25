@@ -184,6 +184,20 @@ dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
 @media (max-width: 960px) {
   #work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* 第一個作品佔一整排，畫面在左、文字在右 */
+@media (min-width: 641px) {
+  article:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    padding-bottom: 0;
+  }
+  article:first-child picture { grid-row: 1 / -1; }
+  article:first-child img { height: 100%; object-fit: cover; border-bottom: 0; border-right: 1px solid var(--line); }
+  article:first-child > :not(picture) { grid-column: 2; margin-inline: 24px; }
+  article:first-child h3 { align-self: end; font-size: 26px; }
+}
 @media (max-width: 640px) {
   .hero, #about, #work-list { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-bottom: 28px; }
