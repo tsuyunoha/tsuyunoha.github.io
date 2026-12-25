@@ -31,6 +31,7 @@ const CONTENT = {
         tech: ['JavaScript', 'IndexedDB', 'GitHub API'],
         online: 'https://tsuyunoha.github.io/novel-reader/',
         source: 'https://github.com/tsuyunoha/novel-reader',
+        video: 'https://www.youtube.com/watch?v=j7AFQ-bbwMY',
       },
       {
         image: 'store',
@@ -131,6 +132,7 @@ const CONTENT = {
         tech: ['JavaScript', 'IndexedDB', 'GitHub API'],
         online: 'https://tsuyunoha.github.io/novel-reader/',
         source: 'https://github.com/tsuyunoha/novel-reader',
+        video: 'https://www.youtube.com/watch?v=j7AFQ-bbwMY',
       },
       {
         image: 'store',
