@@ -59,7 +59,7 @@ const CONTENT = {
         text: 'Windows 上的漫畫和影片管理器。把電腦裡的檔案放在一起，自動做好封面，點開就能看，還能用標籤分類、移動和整理檔案，不需要網路。',
         tech: ['C#', 'JavaScript', 'WebView2'],
         source: 'https://github.com/tsuyunoha/ho-kua-box',
-        download: 'https://github.com/tsuyunoha/ho-kua-box/releases/download/v2.9.0/ho-kua-box-windows-x64.zip',
+        download: 'https://github.com/tsuyunoha/ho-kua-box/releases/latest/download/ho-kua-box-windows-x64.zip',
       },
       {
         image: 'macro',
@@ -151,7 +151,7 @@ const CONTENT = {
         text: 'A Windows app that keeps your comics and videos together. It makes the covers for you, opens both right in the app, and lets you tag, move and tidy up the files. No internet needed.',
         tech: ['C#', 'JavaScript', 'WebView2'],
         source: 'https://github.com/tsuyunoha/ho-kua-box',
-        download: 'https://github.com/tsuyunoha/ho-kua-box/releases/download/v2.9.0/ho-kua-box-windows-x64.zip',
+        download: 'https://github.com/tsuyunoha/ho-kua-box/releases/latest/download/ho-kua-box-windows-x64.zip',
       },
       {
         image: 'macro',
