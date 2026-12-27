@@ -25,6 +25,7 @@ function showLanguage() {
       <p>${work.text}</p>
       <p class="work-links">
         ${['online', 'download', 'video', 'source'].filter(key => work[key]).map(key => `<a href="${work[key]}">${text[key]}</a>`).join('')}
+        ${work.soon ? `<span>${text.soon}</span>` : ''}
       </p>
       <ul class="tags">${work.tech.map(name => `<li>${name}</li>`).join('')}</ul>
     </article>`).join('');
