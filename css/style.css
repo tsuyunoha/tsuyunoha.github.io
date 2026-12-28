@@ -36,7 +36,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--grass); }
-.hero, .panel, #about { min-height: 100svh; scroll-snap-align: start; }
+.hero, .work, #about { min-height: 100svh; scroll-snap-align: start; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 body {
   margin: 0;
@@ -118,14 +118,13 @@ h1 { font-size: clamp(48px, 5.6vw, 92px); white-space: nowrap; text-indent: .012
 }
 
 #works { position: relative; background: var(--straw); }
-/* 一版兩個作品，剛好一個畫面；每個都是大圖配介紹，圖片一左一右交錯 */
-.panel { --high: clamp(240px, (100svh - 108px) / 2, 432px); display: grid; align-content: center; gap: 24px; padding-block: 16px; }
-.work { display: contents; }
-article { display: grid; grid-template-columns: calc(var(--high) * 16 / 9) minmax(0, 1fr); align-items: center; gap: 48px; }
+/* 一個畫面一個作品：大圖配介紹，圖片一左一右交錯 */
+.work { display: grid; align-content: center; padding-block: 16px; }
+article { --shot: min(62%, (100svh - 140px) * 16 / 9); display: grid; grid-template-columns: var(--shot) minmax(0, 1fr); align-items: center; gap: 56px; }
 article img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 6px 0 var(--shadow); }
-.work-text { display: grid; gap: 8px; }
-h3 { font-size: 33px; }
-.work-text p { text-wrap: pretty; } /* 最後一行不要只剩一兩個字 */
+.work-text { display: grid; gap: 14px; }
+h3 { font-size: 42px; }
+.work-text > p { font-size: 24px; text-wrap: pretty; } /* 最後一行不要只剩一兩個字 */
 
 /* 拉桿：一條線，頂部是小屋，中間是節點，底部是信箱，小雞在線上走 */
 #stops {
@@ -134,13 +133,12 @@ h3 { font-size: 33px; }
   width: 76px; height: min(64vh, 520px); transform: translateY(-50%);
 }
 #stops::before { content: ""; position: absolute; inset: 60px 36px 48px; border-radius: 2px; background: var(--wood); }
-#stops a { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
-#stops :is(.pair, .one)::before { content: ""; width: 16px; height: 16px; background: var(--paper); border: 4px solid var(--wood); border-radius: 50%; transition: transform .15s; }
+#stops a { position: relative; display: grid; place-items: center; width: 44px; height: 38px; }
+#stops .node::before { content: ""; width: 16px; height: 16px; background: var(--paper); border: 4px solid var(--wood); border-radius: 50%; transition: transform .15s; }
 #stops a:hover::before { transform: scale(1.4); }
 #stops svg { display: block; width: 100%; height: 100%; overflow: visible; }
 #stops .house, .house .art { width: 66px; height: 66px; }
 #stops .letter, .letter .art { width: 42px; height: 60px; }
-#stops .one { display: none; }
 #walker { position: absolute; left: 0; top: 0; width: 42px; height: 50px; margin: -48px 0 0 -21px; transform-origin: 50% 96%; pointer-events: none; transition: opacity .15s; }
 #walker > div { display: none; height: 100%; }
 #walker[data-face="front"] .front, #walker[data-face="left"] .left, #walker[data-face="back"] .back { display: block; }
@@ -164,7 +162,7 @@ h3 { font-size: 33px; }
 @keyframes hop { 40% { transform: translateY(-16px); } }
 @keyframes gulp { 30% { transform: scale(1.15, .85); } 60% { transform: scale(.94, 1.08); } }
 @keyframes smoke { 0% { transform: none; opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(14px, -44px); opacity: 0; } }
-.work-links { display: flex; flex-wrap: wrap; gap: 0 14px; align-content: start; font-size: 19px; }
+.work-text > .work-links { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 20px; }
 .work-links a, .work-links span { padding-block: 2px; }
 .work-links span { color: var(--soft); }
 .tags { display: flex; flex-wrap: wrap; align-content: start; gap: 4px; margin-block: 0; padding: 0; list-style: none; }
@@ -206,21 +204,18 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
 }
 /* 電腦：右邊留給拉桿 */
 @media (min-width: 1201px) {
-  .work:nth-child(even) article { grid-template-columns: minmax(0, 1fr) calc(var(--high) * 16 / 9); }
+  .work:nth-child(even) article { grid-template-columns: minmax(0, 1fr) var(--shot); }
   .work:nth-child(even) picture { order: 1; }
   .band { padding-inline: max(64px, (100% - 1280px) / 2) max(172px, (100% - 1280px) / 2); }
 }
-/* 平板和手機：一個作品一個畫面，拉桿改成下方一排按鈕 */
+/* 平板和手機：拉桿改成下方一排按鈕 */
 @media (max-width: 1200px) {
   :root { --bar: calc(66px + env(safe-area-inset-bottom)); }
   .hero, #about { padding-bottom: calc(var(--bar) + 24px); }
-  .panel { display: block; min-height: 0; padding: 0; }
-  .work { display: grid; align-content: center; min-height: 100svh; padding-block: 60px calc(var(--bar) + 12px); scroll-snap-align: start; }
+  .work { padding-block: 60px calc(var(--bar) + 12px); }
   article { grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; max-width: 760px; margin-inline: auto; }
   #stops { top: auto; bottom: 0; right: 0; left: 0; flex-direction: row; width: auto; height: var(--bar); padding: 0 max(8px, (100% - 560px) / 2) env(safe-area-inset-bottom); transform: none; background: var(--paper); box-shadow: 0 -3px 0 var(--shadow); }
   #stops::before { inset: 31px max(36px, (100% - 500px) / 2) auto; height: 4px; }
-  #stops .pair { display: none; }
-  #stops .one { display: grid; }
   #stops .house, .house .art { width: 48px; height: 48px; }
   #stops .letter, .letter .art { width: 32px; height: 46px; }
   html { scroll-snap-type: y proximity; }
@@ -236,6 +231,8 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
   #about { padding-top: 64px; }
   body { font-size: 19px; }
   h2 { font-size: 36px; }
-  h3 { font-size: 29px; }
+  h3 { font-size: 32px; }
+  .work-text { gap: 8px; }
+  .work-text > p { font-size: 20px; }
   #about-text { font-size: 20px; }
 }
