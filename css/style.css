@@ -118,7 +118,7 @@ h1 { font-size: clamp(48px, 5.6vw, 92px); white-space: nowrap; text-indent: .012
 }
 
 #works { position: relative; background: var(--straw); }
-/* 一個畫面一個作品：大圖配介紹，圖片一左一右交錯 */
+/* 一個畫面一個作品：圖片在左，介紹在右 */
 .work { display: grid; align-content: center; padding-block: 16px; }
 article { --shot: min(62%, (100svh - 140px) * 16 / 9); display: grid; grid-template-columns: var(--shot) minmax(0, 1fr); align-items: center; gap: 56px; }
 article img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 6px 0 var(--shadow); }
@@ -204,16 +204,22 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
 }
 /* 電腦：右邊留給拉桿 */
 @media (min-width: 1201px) {
-  .work:nth-child(even) article { grid-template-columns: minmax(0, 1fr) var(--shot); }
-  .work:nth-child(even) picture { order: 1; }
   .band { padding-inline: max(64px, (100% - 1280px) / 2) max(172px, (100% - 1280px) / 2); }
 }
+.more { justify-self: center; margin-top: 32px; font-size: 22px; }
+/* 更多作品：一列一個，圖片小一點 */
+.more-page { background: var(--straw); }
+.more-page main { min-height: 100svh; padding-block: 72px 64px; }
+.more-page h1 { margin-top: 8px; font-size: 44px; }
+.more-page .work { min-height: 0; padding-block: 40px 0; scroll-snap-align: none; }
+.more-page article { --shot: 48%; }
 /* 平板和手機：拉桿改成下方一排按鈕 */
 @media (max-width: 1200px) {
   :root { --bar: calc(66px + env(safe-area-inset-bottom)); }
   .hero, #about { padding-bottom: calc(var(--bar) + 24px); }
   .work { padding-block: 60px calc(var(--bar) + 12px); }
-  article { grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; max-width: 760px; margin-inline: auto; }
+  .more { margin-top: 16px; }
+  article { grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; max-width: clamp(350px, (100svh - 480px) * 16 / 9, 760px); margin-inline: auto; }
   #stops { top: auto; bottom: 0; right: 0; left: 0; flex-direction: row; width: auto; height: var(--bar); padding: 0 max(8px, (100% - 560px) / 2) env(safe-area-inset-bottom); transform: none; background: var(--paper); box-shadow: 0 -3px 0 var(--shadow); }
   #stops::before { inset: 31px max(36px, (100% - 500px) / 2) auto; height: 4px; }
   #stops .house, .house .art { width: 48px; height: 48px; }
@@ -230,7 +236,7 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
   .contact dt { margin-inline: -24px; padding-inline: 24px; }
   #about { padding-top: 64px; }
   body { font-size: 19px; }
-  h2 { font-size: 36px; }
+  h2, .more-page h1 { font-size: 36px; }
   h3 { font-size: 32px; }
   .work-text { gap: 8px; }
   .work-text > p { font-size: 20px; }

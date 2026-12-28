@@ -68,6 +68,8 @@ addEventListener('resize', () => {
   walkTo(document.querySelector('#stops [aria-current]'), true);
 });
 document.addEventListener('stops-shown', markStop);
+// 從「更多作品」回來時，直接到網址指定的地方
+document.getElementById(location.hash.slice(1))?.scrollIntoView();
 markStop();
 // 滾輪滾一次、按一次上下鍵，就和點拉桿一樣換到上一版或下一版
 let quietUntil = 0, lastWheel = 0;

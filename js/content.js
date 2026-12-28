@@ -15,6 +15,9 @@ const CONTENT = {
     farmLabel: '方塊風格的小牧場，有牛、羊、小豬和雞',
 
     worksTitle: '作品',
+    seeMore: '看更多作品',
+    moreTitle: '更多作品',
+    backHome: '回首頁',
     online: '線上使用',
     source: '原始碼',
     download: '下載 Windows 版',
@@ -66,10 +69,13 @@ const CONTENT = {
         animated: true,
         name: 'Video Downloader',
         text: '下載網頁影片的 Chrome 擴充功能。按 Ctrl+Q 就能下載最高畫質。',
-        tech: ['JavaScript', 'Python', 'Chrome Extension', 'ChatGPT'],
+        tech: ['JavaScript', 'Python', 'Chrome Extension', 'GPT'],
         source: 'https://github.com/tsuyunoha/video-downloader',
         download: 'https://github.com/tsuyunoha/video-downloader/releases/download/v1.0.1/video_downloader_v1.0.1.zip',
       },
+    ],
+    // 放在「更多作品」頁面
+    more: [
       {
         image: 'prompts',
         animated: true,
@@ -108,6 +114,9 @@ const CONTENT = {
     farmLabel: 'A small blocky farm with a cow, sheep, a pig and chickens',
 
     worksTitle: 'Work',
+    seeMore: 'See more work',
+    moreTitle: 'More work',
+    backHome: 'Back to home',
     online: 'Open the app',
     source: 'Source code',
     download: 'Download for Windows',
@@ -159,10 +168,13 @@ const CONTENT = {
         animated: true,
         name: 'Video Downloader',
         text: 'A Chrome extension that downloads web videos, in Chinese. Press Ctrl+Q for the highest quality.',
-        tech: ['JavaScript', 'Python', 'Chrome Extension', 'ChatGPT'],
+        tech: ['JavaScript', 'Python', 'Chrome Extension', 'GPT'],
         source: 'https://github.com/tsuyunoha/video-downloader',
         download: 'https://github.com/tsuyunoha/video-downloader/releases/download/v1.0.1/video_downloader_v1.0.1.zip',
       },
+    ],
+    // 放在「更多作品」頁面
+    more: [
       {
         image: 'prompts',
         animated: true,
