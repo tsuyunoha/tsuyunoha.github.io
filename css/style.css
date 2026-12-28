@@ -20,21 +20,21 @@
 /* 夜晚 */
 :root[data-mode="night"] {
   color-scheme: dark;
-  --sky: #1b2747;
-  --hill-far: #24365a;
-  --hill-near: #263f55;
-  --paper: #2b3856;
-  --straw: #1f2b48;
-  --ink: #f8efdc;
-  --soft: #d3cbb9;
-  --wood: #f6cf96;
+  --sky: #17223f;
+  --hill-far: #26406b;
+  --hill-near: #2c5463;
+  --paper: #3a4b82;
+  --straw: #17223f;
+  --ink: #fff6e2;
+  --soft: #dce2f5;
+  --wood: #ffd27a;
   --on-wood: #33220f;
-  --grass: #24443f;
-  --line: #4a587a;
+  --grass: #2a5a4b;
+  --line: #e0a94f;
   --shadow: rgb(6 10 26 / .4);
-  --board: #5e4334;
-  --board-line: #4a3428;
-  --post: #3f2c22;
+  --board: #7a5540;
+  --board-line: #5f4131;
+  --post: #4d3527;
 }
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--grass); }
@@ -56,7 +56,7 @@ a { color: var(--wood); font-weight: 500; text-underline-offset: 4px; }
 a:focus-visible { outline: 3px solid var(--wood); outline-offset: 4px; border-radius: 4px; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-items: center; gap: 16px; padding-block: 56px 40px; position: relative; }
-.hero > :not(.sky, .tools) { position: relative; }
+.hero > :not(.sky) { position: relative; }
 .intro { display: grid; gap: 14px; }
 h1 { font-size: clamp(48px, 5.6vw, 92px); white-space: nowrap; text-indent: .012em; }
 .leaf { width: .68em; height: .64em; margin-left: .1em; vertical-align: .32em; }
@@ -83,12 +83,13 @@ h1 { font-size: clamp(48px, 5.6vw, 92px); white-space: nowrap; text-indent: .012
 :root[data-mode="day"] :is(.stars, .moon, .tiny-stars, .knob-moon),
 :root[data-mode="night"] :is(.cloud, .sun, .tiny-cloud, .knob-sun) { display: none; }
 
-.tools { position: absolute; z-index: 1; top: 16px; right: max(20px, 4vw, calc((100% - 1280px) / 2)); display: flex; align-items: center; gap: 12px; }
+/* 兩個開關和拉桿都固定在右邊，拉桿對準兩個開關的正中間 */
+.tools { position: fixed; z-index: 2; top: 16px; right: 16px; display: flex; gap: 8px; }
 .tools button { cursor: pointer; }
 .tools button:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
 /* 語言和日夜是同一套開關 */
 .tools button { font-family: inherit; padding: 0; border: 0; border-radius: 20px; background: none; }
-.tools svg { display: block; width: 76px; height: 40px; }
+.tools svg { display: block; width: 64px; height: 34px; }
 .tools text { font-size: 16px; font-weight: 800; text-anchor: middle; fill: #3d2b1f; }
 .tools .now-zh, .tools .other-zh { font-size: 19px; }
 #mode .track { fill: #a9d8e6; }
@@ -134,13 +135,11 @@ article {
 article img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .work-text { display: grid; align-content: center; gap: 8px; padding: 12px 28px; }
 h3 { font-size: 33px; }
-.made { justify-self: start; padding: 1px 12px; border-radius: 99px; font-size: 17px; font-weight: 500; }
-.made.hand { background: var(--wood); color: var(--on-wood); }
-.made.ai { background: var(--straw); color: var(--ink); }
+.work-text p { text-wrap: pretty; } /* 最後一行不要只剩一兩個字 */
 
 /* 拉桿：一條線，頂部是小屋，中間是節點，底部是信箱，小雞在線上走 */
 #stops {
-  position: fixed; z-index: 2; top: 50%; right: 0;
+  position: fixed; z-index: 2; top: 50%; right: 46px;
   display: flex; flex-direction: column; justify-content: space-between; align-items: center;
   width: 76px; height: min(64vh, 520px); transform: translateY(-50%);
 }
@@ -156,8 +155,8 @@ h3 { font-size: 33px; }
 #walker > div { display: none; height: 100%; }
 #walker[data-face="front"] .front, #walker[data-face="left"] .left, #walker[data-face="back"] .back { display: block; }
 .home #walker { opacity: 0; }
-.walking .bird { animation: waddle .28s infinite alternate ease-in-out; }
-.walking .foot { animation: step .28s infinite alternate ease-in-out; }
+.walking .bird { animation: waddle .14s infinite alternate ease-in-out; }
+.walking .foot { animation: step .14s infinite alternate ease-in-out; }
 .walking .foot + .foot { animation-direction: alternate-reverse; }
 .happy .bird, .happy .foot { animation: hop .4s 2 ease-out; }
 .gate { transition: opacity .15s; }
@@ -179,7 +178,7 @@ h3 { font-size: 33px; }
 .work-links a, .work-links span { padding-block: 2px; }
 .work-links span { color: var(--soft); }
 .tags { display: flex; flex-wrap: wrap; align-content: start; gap: 4px; margin-block: 0; padding: 0; list-style: none; }
-.tags li { padding: 0 7px; border: 1px solid var(--line); border-radius: 99px; font-size: 16px; line-height: 1.6; color: var(--soft); }
+.tags li { padding: 0 7px; border: 1px solid; border-radius: 99px; font-size: 16px; line-height: 1.6; color: var(--soft); }
 .note { padding-bottom: 32px; }
 .demo-note { position: absolute; bottom: 6px; font-size: 16px; color: var(--soft); }
 
@@ -218,16 +217,14 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
 }
 /* 電腦：右邊留給拉桿 */
 @media (min-width: 1201px) {
-  .band { padding-inline: max(124px, (100% - 1280px) / 2); }
-  /* 日夜開關和拉桿一樣寬，對齊成同一條直線 */
-  .tools, #stops { right: max(24px, (100% - 1800px) / 2); }
+  .band { padding-inline: max(64px, (100% - 1280px) / 2) max(172px, (100% - 1280px) / 2); }
 }
 /* 平板和手機：一個作品一個畫面，拉桿改成下方一排按鈕 */
 @media (max-width: 1200px) {
   :root { --bar: calc(66px + env(safe-area-inset-bottom)); }
   .hero, #about { padding-bottom: calc(var(--bar) + 24px); }
   .panel { display: block; min-height: 0; padding: 0; }
-  .work { display: grid; align-content: center; min-height: 100svh; padding-block: 16px calc(var(--bar) + 16px); scroll-snap-align: start; }
+  .work { display: grid; align-content: center; min-height: 100svh; padding-block: 60px calc(var(--bar) + 12px); scroll-snap-align: start; }
   article { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 760px; margin-inline: auto; }
   article img { height: auto; }
   .work-text { padding: 18px 22px 22px; }
@@ -248,7 +245,7 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
   #about { row-gap: 0; }
   .contact { padding-inline: 24px; }
   .contact dt { margin-inline: -24px; padding-inline: 24px; }
-  #about { padding-top: 40px; }
+  #about { padding-top: 64px; }
   body { font-size: 19px; }
   h2 { font-size: 36px; }
   h3 { font-size: 29px; }

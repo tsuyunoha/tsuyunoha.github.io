@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261228f">
-<script src="js/settings.js?v=20261228f"></script>
+<link rel="stylesheet" href="css/style.css?v=20261228g">
+<script src="js/settings.js?v=20261228g"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -38,32 +38,6 @@
         <path class="far" d="M0 200V90h110V66h130V44h170v22h120v26h150v24h170V92h130V64h140V38h190v24h130v26h160v112z"/>
         <path class="near" d="M0 200v-54h160v-20h180v20h200v22h260v-18h220v-22h200v18h170v-20h210v74z"/>
       </svg>
-    </div>
-    <div class="tools">
-      <button id="language" type="button">
-        <svg viewBox="0 0 76 40" aria-hidden="true">
-          <rect class="track" width="76" height="40" rx="20"/>
-          <text class="other-en" x="56" y="25">EN</text>
-          <text class="other-zh" x="20" y="26">中</text>
-          <g class="knob">
-            <path fill="#5f8f45" d="M19 2h2v5h-2z"/><path fill="#86b84e" d="M21 1h6v3h-6z"/><path fill="#6d9a3f" d="M13 2h6v3h-6z"/>
-            <rect x="6" y="6" width="28" height="28" rx="8" fill="#fffdf6"/>
-            <text class="now-zh" x="20" y="26">中</text>
-            <text class="now-en" x="20" y="25">EN</text>
-          </g>
-        </svg>
-      </button>
-      <button id="mode" type="button" role="switch">
-        <svg viewBox="0 0 76 40" aria-hidden="true">
-          <rect class="track" width="76" height="40" rx="20"/>
-          <path class="tiny-cloud" d="M48 17h5v-4h10v4h6v9H43v-5h5z"/>
-          <path class="tiny-stars" d="M13 11h4v4h-4zM25 18h3v3h-3zM14 26h3v3h-3z"/>
-          <g class="knob">
-            <g class="knob-sun"><path fill="#f0b93a" d="M17 3h6v4h-6zM17 33h6v4h-6zM3 17h4v6H3zM33 17h4v6h-4z"/><rect x="7" y="7" width="26" height="26" rx="7" fill="#f9d969"/><path fill="#3d2b1f" d="M14 16h3v5h-3zM23 16h3v5h-3z"/><path d="M17 25q3 3 6 0" fill="none" stroke="#3d2b1f" stroke-width="2" stroke-linecap="round"/></g>
-            <g class="knob-moon"><rect x="6" y="6" width="28" height="28" rx="8" fill="#f8e7ae"/><path fill="#e3cd86" d="M26 10h4v4h-4zM10 26h3v3h-3z"/><path d="M12 19q2 3 5 0M22 19q2 3 5 0" fill="none" stroke="#6d5442" stroke-width="2" stroke-linecap="round"/><path fill="#6d5442" d="M18 25h3v2h-3z"/></g>
-          </g>
-        </svg>
-      </button>
     </div>
     <div class="intro">
       <h1>tsuyunoha<svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg></h1>
@@ -101,12 +75,38 @@
     </div>
   </section>
 </main>
+<div class="tools">
+  <button id="language" type="button">
+    <svg viewBox="0 0 76 40" aria-hidden="true">
+      <rect class="track" width="76" height="40" rx="20"/>
+      <text class="other-en" x="56" y="25">EN</text>
+      <text class="other-zh" x="20" y="26">中</text>
+      <g class="knob">
+        <path fill="#5f8f45" d="M19 2h2v5h-2z"/><path fill="#86b84e" d="M21 1h6v3h-6z"/><path fill="#6d9a3f" d="M13 2h6v3h-6z"/>
+        <rect x="6" y="6" width="28" height="28" rx="8" fill="#fffdf6"/>
+        <text class="now-zh" x="20" y="26">中</text>
+        <text class="now-en" x="20" y="25">EN</text>
+      </g>
+    </svg>
+  </button>
+  <button id="mode" type="button" role="switch">
+    <svg viewBox="0 0 76 40" aria-hidden="true">
+      <rect class="track" width="76" height="40" rx="20"/>
+      <path class="tiny-cloud" d="M48 17h5v-4h10v4h6v9H43v-5h5z"/>
+      <path class="tiny-stars" d="M13 11h4v4h-4zM25 18h3v3h-3zM14 26h3v3h-3z"/>
+      <g class="knob">
+        <g class="knob-sun"><path fill="#f0b93a" d="M17 3h6v4h-6zM17 33h6v4h-6zM3 17h4v6H3zM33 17h4v6h-4z"/><rect x="7" y="7" width="26" height="26" rx="7" fill="#f9d969"/><path fill="#3d2b1f" d="M14 16h3v5h-3zM23 16h3v5h-3z"/><path d="M17 25q3 3 6 0" fill="none" stroke="#3d2b1f" stroke-width="2" stroke-linecap="round"/></g>
+        <g class="knob-moon"><rect x="6" y="6" width="28" height="28" rx="8" fill="#f8e7ae"/><path fill="#e3cd86" d="M26 10h4v4h-4zM10 26h3v3h-3z"/><path d="M12 19q2 3 5 0M22 19q2 3 5 0" fill="none" stroke="#6d5442" stroke-width="2" stroke-linecap="round"/><path fill="#6d5442" d="M18 25h3v2h-3z"/></g>
+      </g>
+    </svg>
+  </button>
+</div>
 <nav id="stops"></nav>
 
-<script src="js/content.js?v=20261228f"></script>
-<script src="js/farm.js?v=20261228f"></script>
-<script src="js/walker.js?v=20261228f"></script>
-<script src="js/main.js?v=20261228f"></script>
-<script src="js/scroll.js?v=20261228f"></script>
+<script src="js/content.js?v=20261228g"></script>
+<script src="js/farm.js?v=20261228g"></script>
+<script src="js/walker.js?v=20261228g"></script>
+<script src="js/main.js?v=20261228g"></script>
+<script src="js/scroll.js?v=20261228g"></script>
 </body>
 </html>

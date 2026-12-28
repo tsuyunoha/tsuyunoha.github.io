@@ -22,6 +22,7 @@ function springTo(section) {
   const past = Math.sign(distance) * Math.min(32, Math.abs(distance) * .15);
   const ease = t => (1 - Math.cos(Math.PI * t)) / 2;
   let began;
+  markStop(null, distance); // 小雞和畫面同時出發
   document.documentElement.classList.add('gliding');
 
   frame = requestAnimationFrame(function step(now) {
@@ -50,10 +51,12 @@ document.addEventListener('click', event => {
 const area = link => document.querySelector(link.hash === '#contact' ? '#about' : link.hash);
 
 // 在拉桿上標出現在看到哪一版；手機和電腦顯示的按鈕不同，只看有顯示的
-function markStop(event) {
+// ahead 是正要捲過去的距離，讓小雞先知道目的地
+function markStop(event, ahead = 0) {
+  if (document.documentElement.classList.contains('gliding')) return;
   const links = [...document.querySelectorAll('#stops a')].filter(link => link.offsetParent);
-  const now = links.findLast(link => area(link).getBoundingClientRect().top <= innerHeight / 2) ?? links[0];
-  if (!now.hasAttribute('aria-current')) walkTo(now, event?.type !== 'scroll');
+  const now = links.findLast(link => area(link).getBoundingClientRect().top - ahead <= innerHeight / 2) ?? links[0];
+  if (!now.hasAttribute('aria-current')) walkTo(now, !ahead && event?.type !== 'scroll');
   for (const link of document.querySelectorAll('#stops a')) {
     if (link === now) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');

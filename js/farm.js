@@ -9,7 +9,7 @@ function drawFarm(svg, night) {
 
   // 晚上把顏色染上一層深藍
   const tint = hex => night ? '#' + [[1, 30], [3, 44], [5, 84]].map(([i, blue]) =>
-    Math.round(parseInt(hex.slice(i, i + 2), 16) * .62 + blue * .38).toString(16).padStart(2, '0')).join('') : hex;
+    Math.round(parseInt(hex.slice(i, i + 2), 16) * .76 + blue * .24).toString(16).padStart(2, '0')).join('') : hex;
 
   const face = (points, color) => `<path d="M${points.join('L')}z" fill="${color}" stroke="${color}" stroke-width=".6"/>`;
 

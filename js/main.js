@@ -16,7 +16,6 @@ const card = (work, text) => `
     <article>
       ${picture(work, text)}
       <div class="work-text">
-        <p class="made ${work.made}">${text[work.made]}</p>
         <h3>${work.name}</h3>
         <p>${work.text}</p>
         <p class="work-links">
