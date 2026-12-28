@@ -36,7 +36,7 @@ const CONTENT = {
         tech: ['JavaScript', 'IndexedDB', 'GitHub API', 'Claude'],
         online: 'https://tsuyunoha.github.io/ho-kua-book/',
         source: 'https://github.com/tsuyunoha/ho-kua-book',
-        video: 'https://www.youtube.com/watch?v=j7AFQ-bbwMY',
+        video: 'https://www.youtube.com/watch?v=U-cfsNqWenM',
       },
       {
         image: 'box',
@@ -45,6 +45,7 @@ const CONTENT = {
         text: 'Windows 上的漫畫和影片管理器。自動做好封面，點開就能看。',
         tech: ['C#', 'JavaScript', 'WebView2', 'Claude'],
         source: 'https://github.com/tsuyunoha/ho-kua-box',
+        video: 'https://www.youtube.com/watch?v=lxr6o1vm8y8',
         download: 'https://github.com/tsuyunoha/ho-kua-box/releases/latest/download/ho-kua-box-windows-x64.zip',
       },
       {
@@ -53,6 +54,7 @@ const CONTENT = {
         text: 'Windows 鍵盤滑鼠巨集工具。錄一次操作，就能自動重複執行。',
         tech: ['C#', 'JavaScript', 'WebView2', 'Claude'],
         source: 'https://github.com/tsuyunoha/nook-loop',
+        video: 'https://www.youtube.com/watch?v=Qa92FAbtpXc',
         download: 'https://github.com/tsuyunoha/nook-loop/releases/download/v2.1.0/NookLoop-windows-x64.zip',
       },
       {
@@ -135,7 +137,7 @@ const CONTENT = {
         tech: ['JavaScript', 'IndexedDB', 'GitHub API', 'Claude'],
         online: 'https://tsuyunoha.github.io/ho-kua-book/',
         source: 'https://github.com/tsuyunoha/ho-kua-book',
-        video: 'https://www.youtube.com/watch?v=j7AFQ-bbwMY',
+        video: 'https://www.youtube.com/watch?v=U-cfsNqWenM',
       },
       {
         image: 'box',
@@ -144,6 +146,7 @@ const CONTENT = {
         text: 'A comic and video manager for Windows. It makes the covers and opens everything in one place.',
         tech: ['C#', 'JavaScript', 'WebView2', 'Claude'],
         source: 'https://github.com/tsuyunoha/ho-kua-box',
+        video: 'https://www.youtube.com/watch?v=lxr6o1vm8y8',
         download: 'https://github.com/tsuyunoha/ho-kua-box/releases/latest/download/ho-kua-box-windows-x64.zip',
       },
       {
@@ -152,6 +155,7 @@ const CONTENT = {
         text: 'A keyboard and mouse macro tool for Windows, in Chinese. Record once and replay it automatically.',
         tech: ['C#', 'JavaScript', 'WebView2', 'Claude'],
         source: 'https://github.com/tsuyunoha/nook-loop',
+        video: 'https://www.youtube.com/watch?v=Qa92FAbtpXc',
         download: 'https://github.com/tsuyunoha/nook-loop/releases/download/v2.1.0/NookLoop-windows-x64.zip',
       },
       {
