@@ -50,8 +50,8 @@ const CONTENT = {
       },
       {
         image: 'macro',
-        name: 'NookLoop',
-        text: 'Windows 鍵盤滑鼠巨集工具。錄一次操作，就能自動重複執行。',
+        name: 'NookLoop 巨集循環',
+        text: 'Windows 鍵盤滑鼠錄製與重播工具。錄一次操作，就能自動重複執行。',
         tech: ['C#', 'JavaScript', 'WebView2', 'Claude'],
         source: 'https://github.com/tsuyunoha/nook-loop',
         video: 'https://www.youtube.com/watch?v=Qa92FAbtpXc',
@@ -152,7 +152,7 @@ const CONTENT = {
       {
         image: 'macro',
         name: 'NookLoop',
-        text: 'A keyboard and mouse macro tool for Windows, in Chinese. Record once and replay it automatically.',
+        text: 'A keyboard and mouse recording and replay tool for Windows, in Chinese. Record once and let it repeat.',
         tech: ['C#', 'JavaScript', 'WebView2', 'Claude'],
         source: 'https://github.com/tsuyunoha/nook-loop',
         video: 'https://www.youtube.com/watch?v=Qa92FAbtpXc',
