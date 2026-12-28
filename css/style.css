@@ -116,10 +116,12 @@ h1 { font-size: clamp(42px, 5vw, 80px); white-space: nowrap; text-indent: .012em
 }
 
 #works { background: var(--straw); padding-block: 28px 48px; }
-#work-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 18px; }
+/* 卡片都一樣大。每張佔兩格，最後一排沒排滿時才能往中間靠 */
+#work-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin-top: 18px; }
 /* 每張卡片都是同樣五列：畫面、名稱、介紹、連結、技術，同一排的卡片會對齊 */
 article {
   display: grid;
+  grid-column: span 2;
   grid-row: span 5;
   grid-template-rows: subgrid;
   row-gap: 6px;
@@ -182,25 +184,18 @@ dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
   .cloud:nth-of-type(3) { left: calc(4vw + 76px); top: 24px; width: 64px; }
   .cloud:nth-of-type(2), .cloud:nth-of-type(4) { display: none; }
 }
-@media (max-width: 960px) {
-  #work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* 一排三張：最後一排剩兩張時置中 */
+@media (min-width: 961px) {
+  article:nth-child(3n + 1):nth-last-child(2) { grid-column: 2 / span 2; }
 }
-/* 第一個作品佔一整排，畫面在左、文字在右 */
-@media (min-width: 641px) {
-  article:first-child {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-rows: 1fr auto auto auto 1fr;
-    padding-bottom: 0;
-  }
-  article:first-child picture { grid-row: 1 / -1; }
-  article:first-child img { height: 100%; object-fit: cover; border-bottom: 0; border-right: 1px solid var(--line); }
-  article:first-child > :not(picture) { grid-column: 2; margin-inline: 24px; }
-  article:first-child h3 { align-self: end; font-size: 26px; }
+/* 一排兩張：最後剩一張時置中 */
+@media (min-width: 641px) and (max-width: 960px) {
+  #work-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  article:nth-child(odd):last-child { grid-column: 2 / span 2; }
 }
 @media (max-width: 640px) {
   .hero, #about, #work-list { grid-template-columns: minmax(0, 1fr); }
+  article { grid-column: auto; }
   .hero { padding-bottom: 28px; }
   .links { column-gap: 18px; }
   .hills { height: 20%; }

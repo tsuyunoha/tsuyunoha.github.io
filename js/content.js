@@ -9,7 +9,7 @@ const CONTENT = {
     role: '軟體工程師',
     // 一句一行
     intro: [
-      '我從 Ruby on Rails 網站做起，現在大多用 Python 搭配 AI。',
+      '我從 Ruby on Rails 網站做起，現在大多用 C# 和 JavaScript 搭配 AI。',
       '平常遇到什麼麻煩事，就自己動手寫個小工具來解決。',
     ],
     seeWorks: '看作品',
@@ -35,24 +35,6 @@ const CONTENT = {
         video: 'https://www.youtube.com/watch?v=j7AFQ-bbwMY',
       },
       {
-        image: 'store',
-        animated: true,
-        name: 'JD Store',
-        text: '有購物車、訂單管理和管理員後台的電子商務網站，是我第一個從零開始獨立開發的全端專案。',
-        tech: ['Ruby on Rails', 'PostgreSQL', 'Tailwind CSS', 'Amazon S3'],
-        source: 'https://github.com/tsuyunoha/jdstore20260507',
-        video: 'https://www.youtube.com/watch?v=yETrp8010K4',
-      },
-      {
-        image: 'downloader',
-        animated: true,
-        name: 'Video Downloader',
-        text: '下載網頁影片的 Chrome 擴充功能，按 Ctrl+Q 就能直接下載最高畫質。',
-        tech: ['JavaScript', 'Python', 'Chrome Extension'],
-        source: 'https://github.com/tsuyunoha/video-downloader',
-        download: 'https://github.com/tsuyunoha/video-downloader/releases/download/v1.0.1/video_downloader_v1.0.1.zip',
-      },
-      {
         image: 'box',
         animated: true,
         name: 'Ho-Kua-Box 好看櫃',
@@ -70,6 +52,15 @@ const CONTENT = {
         download: 'https://github.com/tsuyunoha/nook-loop/releases/download/v2.1.0/NookLoop-windows-x64.zip',
       },
       {
+        image: 'store',
+        animated: true,
+        name: 'JD Store 電商網站',
+        text: '有購物車、訂單管理和管理員後台的電子商務網站，是我第一個從零開始獨立開發的全端專案。',
+        tech: ['Ruby on Rails', 'PostgreSQL', 'Tailwind CSS', 'Amazon S3'],
+        source: 'https://github.com/tsuyunoha/jdstore20260507',
+        video: 'https://www.youtube.com/watch?v=yETrp8010K4',
+      },
+      {
         image: 'prompts',
         animated: true,
         name: '角色提詞庫',
@@ -84,7 +75,7 @@ const CONTENT = {
 
     aboutTitle: '關於我',
     about: [
-      '我用 Ruby on Rails 做出第一個完整的網站，從購物車、訂單流程到部署都自己完成。之後開始用 AI 協作開發，多半是用 Python 做出解決自己需求的工具。',
+      '我用 Ruby on Rails 做出第一個完整的網站，從購物車、訂單流程到部署都自己完成。之後開始用 AI 協作開發，先用 Python，現在多用 C# 和 JavaScript，做出解決自己需求的工具。',
       '我也經營中文遊戲資料站約五年，資料由自己蒐集、整理、校對後才發布。',
       '我還有很多要學的地方。遇到不熟的技術，會用 AI 幫忙查資料和實作，一步一步把需要的東西做出來。',
     ],
@@ -101,7 +92,7 @@ const CONTENT = {
     role: 'Software engineer',
     intro: [
       'I got started making websites with Ruby on Rails.',
-      'These days it’s mostly Python, with help from AI.',
+      'These days it’s mostly C# and JavaScript, with help from AI.',
       'When something bugs me, I build a little tool to fix it.',
     ],
     seeWorks: 'See my work',
@@ -127,24 +118,6 @@ const CONTENT = {
         video: 'https://www.youtube.com/watch?v=j7AFQ-bbwMY',
       },
       {
-        image: 'store',
-        animated: true,
-        name: 'JD Store',
-        text: 'An online store with a shopping cart, order management and an admin area. It was the first full-stack project I built on my own from scratch.',
-        tech: ['Ruby on Rails', 'PostgreSQL', 'Tailwind CSS', 'Amazon S3'],
-        source: 'https://github.com/tsuyunoha/jdstore20260507',
-        video: 'https://www.youtube.com/watch?v=yETrp8010K4',
-      },
-      {
-        image: 'downloader',
-        animated: true,
-        name: 'Video Downloader',
-        text: 'A Chrome extension that downloads videos from web pages. Press Ctrl+Q to get the highest quality right away. Interface in Chinese.',
-        tech: ['JavaScript', 'Python', 'Chrome Extension'],
-        source: 'https://github.com/tsuyunoha/video-downloader',
-        download: 'https://github.com/tsuyunoha/video-downloader/releases/download/v1.0.1/video_downloader_v1.0.1.zip',
-      },
-      {
         image: 'box',
         animated: true,
         name: 'Ho-Kua-Box',
@@ -162,6 +135,15 @@ const CONTENT = {
         download: 'https://github.com/tsuyunoha/nook-loop/releases/download/v2.1.0/NookLoop-windows-x64.zip',
       },
       {
+        image: 'store',
+        animated: true,
+        name: 'JD Store',
+        text: 'An online store with a shopping cart, order management and an admin area. It was the first full-stack project I built on my own from scratch.',
+        tech: ['Ruby on Rails', 'PostgreSQL', 'Tailwind CSS', 'Amazon S3'],
+        source: 'https://github.com/tsuyunoha/jdstore20260507',
+        video: 'https://www.youtube.com/watch?v=yETrp8010K4',
+      },
+      {
         image: 'prompts',
         animated: true,
         name: 'Character Prompt Library',
@@ -176,7 +158,7 @@ const CONTENT = {
 
     aboutTitle: 'About me',
     about: [
-      'I built my first complete website with Ruby on Rails, handling everything from the shopping cart and order flow to deployment. Since then I have been developing with AI, mostly making Python tools that solve my own problems.',
+      'I built my first complete website with Ruby on Rails, handling everything from the shopping cart and order flow to deployment. Since then I have been developing with AI, first with Python and now mostly with C# and JavaScript, making tools that solve my own problems.',
       'I have also run a Chinese-language game reference site for about five years, collecting, organizing and proofreading the material myself before publishing it.',
       'I still have a lot to learn. When I run into something unfamiliar, I use AI to help me look things up and try them out, and work step by step until it does what’s needed.',
     ],
