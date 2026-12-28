@@ -34,8 +34,8 @@ const CONTENT = {
         name: 'Ho-Kua-Book 好看冊',
         text: '電腦和手機都能用的輕小說閱讀器。閱讀進度會自動同步。',
         tech: ['JavaScript', 'IndexedDB', 'GitHub API', 'Claude'],
-        online: 'https://tsuyunoha.github.io/novel-reader/',
-        source: 'https://github.com/tsuyunoha/novel-reader',
+        online: 'https://tsuyunoha.github.io/ho-kua-book/',
+        source: 'https://github.com/tsuyunoha/ho-kua-book',
         video: 'https://www.youtube.com/watch?v=j7AFQ-bbwMY',
       },
       {
@@ -133,8 +133,8 @@ const CONTENT = {
         name: 'Ho-Kua-Book',
         text: 'A light novel reader for computers and phones. Your reading progress syncs automatically.',
         tech: ['JavaScript', 'IndexedDB', 'GitHub API', 'Claude'],
-        online: 'https://tsuyunoha.github.io/novel-reader/',
-        source: 'https://github.com/tsuyunoha/novel-reader',
+        online: 'https://tsuyunoha.github.io/ho-kua-book/',
+        source: 'https://github.com/tsuyunoha/ho-kua-book',
         video: 'https://www.youtube.com/watch?v=j7AFQ-bbwMY',
       },
       {
