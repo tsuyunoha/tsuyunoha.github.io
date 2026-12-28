@@ -1,23 +1,12 @@
-// 捲到指定區塊：稍微超過，彈回來一次就停好
+// 捲到指定區塊：電腦上稍微超過，彈回來一次就停好；手機上直接滑到定位
 const main = document.querySelector('main');
 const GLIDE = 520, BACK = 280; // 滑過去和彈回來的時間（毫秒）
-let frame, landing;
+let frame;
 
 function stopScroll() {
   cancelAnimationFrame(frame);
-  clearTimeout(landing);
-  landing = 0;
   main.style.transform = '';
   document.documentElement.classList.remove('gliding');
-}
-
-// 瀏覽器自己滑的時候，停下來一小段時間就算到了
-function landAfter(time) {
-  clearTimeout(landing);
-  landing = setTimeout(() => {
-    stopScroll();
-    markStop();
-  }, time);
 }
 
 function springTo(section) {
@@ -29,23 +18,17 @@ function springTo(section) {
   if (Math.abs(distance) < 1) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo(0, end);
 
-  // 先滑過頭最多 32px，再回到定位
-  const past = Math.sign(distance) * Math.min(32, Math.abs(distance) * .15);
+  // 電腦上先滑過頭最多 32px，再回到定位
+  const past = matchMedia('(max-width: 1200px)').matches ? 0 : Math.sign(distance) * Math.min(32, Math.abs(distance) * .15);
   const ease = t => (1 - Math.cos(Math.PI * t)) / 2;
   let began;
   markStop(null, distance); // 小雞和畫面同時出發
   document.documentElement.classList.add('gliding');
 
-  // 手機和平板會自動對齊每一版，自己一格一格捲會被拉回去，所以交給瀏覽器滑
-  if (matchMedia('(max-width: 1200px)').matches) {
-    landAfter(1000);
-    return scrollTo({ top: end, behavior: 'smooth' });
-  }
-
   frame = requestAnimationFrame(function step(now) {
     began ??= now;
     const t = now - began;
-    if (t >= GLIDE + BACK) {
+    if (t >= GLIDE + (past && BACK)) {
       scrollTo(0, end);
       return stopScroll();
     }
@@ -79,10 +62,7 @@ function markStop(event, ahead = 0) {
     else link.removeAttribute('aria-current');
   }
 }
-addEventListener('scroll', event => {
-  if (landing && document.documentElement.classList.contains('gliding')) landAfter(150);
-  markStop(event);
-}, { passive: true });
+addEventListener('scroll', markStop, { passive: true });
 addEventListener('resize', () => {
   markStop();
   walkTo(document.querySelector('#stops [aria-current]'), true);
@@ -91,16 +71,23 @@ document.addEventListener('stops-shown', markStop);
 // 從「更多作品」回來時，直接到網址指定的地方
 document.getElementById(location.hash.slice(1))?.scrollIntoView();
 markStop();
-// 滾輪滾一次、按一次上下鍵，就和點拉桿一樣換到上一版或下一版
+// 滾輪滾一次、手指撥一下、按一次上下鍵，都和點拉桿一樣換到上一版或下一版
 let quietUntil = 0, lastWheel = 0;
-function turnPage(way) {
+// 往這個方向會到哪一版；沒有下一版，或這一版比畫面高、還沒看完時，照平常的方式捲
+function nextPage(way) {
   const links = [...document.querySelectorAll('#stops a')].filter(link => link.offsetParent);
   const i = links.findIndex(link => link.hasAttribute('aria-current'));
   const { top, bottom } = area(links[i]).getBoundingClientRect();
-  // 這一版比畫面高、還沒看完時，照平常的方式捲
-  if (way > 0 ? top <= 40 && bottom > innerHeight + 40 : top < -40 && bottom - top > innerHeight + 40) return false;
-  const next = (way > 0 ? top > 40 : top < -40) ? links[i] : links[i + way];
-  if (next) springTo(area(next));
+  // 手機每一版的最下面是留給線的空白，多一點也不算沒看完
+  const spare = matchMedia('(max-width: 1200px)').matches ? 120 : 40;
+  if (way > 0 ? top <= 40 && bottom > innerHeight + spare : top < -40 && bottom - top > innerHeight + spare) return;
+  const link = (way > 0 ? top > 40 : top < -40) ? links[i] : links[i + way];
+  return link && area(link);
+}
+function turnPage(way) {
+  const next = nextPage(way);
+  if (!next) return false;
+  springTo(next);
   quietUntil = performance.now() + GLIDE + 80;
   return true;
 }
@@ -119,4 +106,25 @@ addEventListener('keydown', event => {
   if (way && (performance.now() < quietUntil || turnPage(way))) event.preventDefault();
   else stopScroll();
 });
-addEventListener('touchstart', stopScroll, { passive: true });
+
+// 手指撥一下就換一版。touch.mode 是這次觸碰的用途：page 換頁、done 已經換過、free 交給瀏覽器捲
+let touch;
+addEventListener('touchstart', event => {
+  const { clientX: x, clientY: y } = event.touches[0];
+  // 兩指縮放，或已經放大來看時，不要攔下來
+  touch = { x, y, mode: event.touches.length > 1 || visualViewport.scale > 1.01 ? 'free' : '' };
+}, { passive: true });
+addEventListener('touchmove', event => {
+  const dx = event.touches[0].clientX - touch.x, dy = touch.y - event.touches[0].clientY;
+  const gliding = performance.now() < quietUntil;
+  if (!touch.mode && (dx || dy)) {
+    touch.mode = gliding || (Math.abs(dy) >= Math.abs(dx) && nextPage(Math.sign(dy))) ? 'page' : 'free';
+    if (touch.mode === 'free') stopScroll();
+  }
+  if (touch.mode === 'free') return;
+  if (event.cancelable) event.preventDefault();
+  if (touch.mode === 'page' && !gliding && Math.abs(dy) > 20) {
+    touch.mode = 'done';
+    turnPage(Math.sign(dy));
+  }
+}, { passive: false });
