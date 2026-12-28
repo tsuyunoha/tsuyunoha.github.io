@@ -120,10 +120,11 @@ h1 { font-size: clamp(48px, 5.6vw, 92px); white-space: nowrap; text-indent: .012
 #works { position: relative; background: var(--straw); }
 /* 一個畫面一個作品：圖片在左，介紹在右 */
 .work { display: grid; align-content: center; padding-block: 16px; }
-article { --shot: min(62%, (100svh - 140px) * 16 / 9); display: grid; grid-template-columns: var(--shot) minmax(0, 1fr); align-items: center; gap: 56px; }
+article { --shot: min(70%, (100svh - 140px) * 16 / 9); display: grid; grid-template-columns: var(--shot) minmax(0, 1fr); align-items: center; gap: 40px; }
 article img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 6px 0 var(--shadow); }
 .work-text { display: grid; gap: 14px; }
-h3 { font-size: 42px; }
+h3 { font-size: 36px; text-wrap: balance; }
+h3 span { display: inline-block; } /* 名稱只在空格處換行，不從連字號斷開 */
 .work-text > p { font-size: 24px; text-wrap: pretty; } /* 最後一行不要只剩一兩個字 */
 
 /* 拉桿：一條線，頂部是小屋，中間是節點，底部是信箱，小雞在線上走 */
@@ -205,6 +206,8 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
 /* 電腦：右邊留給拉桿 */
 @media (min-width: 1201px) {
   .band { padding-inline: max(64px, (100% - 1280px) / 2) max(172px, (100% - 1280px) / 2); }
+  /* 作品區比較寬，圖片才能放大 */
+  #works, .more-page main { padding-inline: max(40px, (100% - 1560px) / 2) max(172px, (100% - 1560px) / 2); }
 }
 .more { justify-self: center; margin-top: 32px; font-size: 22px; }
 /* 更多作品：一列一個，圖片小一點 */
@@ -212,7 +215,7 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
 .more-page main { min-height: 100svh; padding-block: 72px 64px; }
 .more-page h1 { margin-top: 8px; font-size: 44px; }
 .more-page .work { min-height: 0; padding-block: 40px 0; scroll-snap-align: none; }
-.more-page article { --shot: 48%; }
+.more-page article { --shot: 58%; }
 /* 平板和手機：拉桿改成下方一排按鈕 */
 @media (max-width: 1200px) {
   :root { --bar: calc(66px + env(safe-area-inset-bottom)); }

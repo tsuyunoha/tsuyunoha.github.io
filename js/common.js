@@ -17,7 +17,7 @@ const card = (work, text) => `
     <article>
       ${picture(work, text)}
       <div class="work-text">
-        <h3>${work.name}</h3>
+        <h3>${work.name.split(' ').map(word => `<span>${word}</span>`).join(' ')}</h3>
         <p>${work.text}</p>
         <p class="work-links">
           ${['online', 'download', 'video', 'source'].filter(key => work[key]).map(key => `<a href="${work[key]}">${text[key]}</a>`).join('')}
