@@ -11,7 +11,6 @@
   --wood: #7a4f30;
   --on-wood: #fffdf6;
   --grass: #a9cf6d;
-  --line: #e0cfa8;
   --shadow: rgb(61 43 31 / .13);
   --board: #e0b27c;
   --board-line: #c99660;
@@ -30,7 +29,6 @@
   --wood: #ffd27a;
   --on-wood: #33220f;
   --grass: #2a5a4b;
-  --line: #e0a94f;
   --shadow: rgb(6 10 26 / .4);
   --board: #7a5540;
   --board-line: #5f4131;
@@ -120,20 +118,12 @@ h1 { font-size: clamp(48px, 5.6vw, 92px); white-space: nowrap; text-indent: .012
 }
 
 #works { position: relative; background: var(--straw); }
-/* 一版兩個作品，剛好一個畫面；每個都是左邊大圖、右邊介紹 */
+/* 一版兩個作品，剛好一個畫面；每個都是大圖配介紹，圖片一左一右交錯 */
 .panel { --high: clamp(240px, (100svh - 108px) / 2, 432px); display: grid; align-content: center; gap: 24px; padding-block: 16px; }
 .work { display: contents; }
-article {
-  display: grid;
-  grid-template-columns: calc(var(--high) * 16 / 9) minmax(0, 1fr);
-  min-height: var(--high);
-  background: var(--paper);
-  border-radius: 16px;
-  box-shadow: 0 5px 0 var(--line);
-  overflow: hidden;
-}
-article img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.work-text { display: grid; align-content: center; gap: 8px; padding: 12px 28px; }
+article { display: grid; grid-template-columns: calc(var(--high) * 16 / 9) minmax(0, 1fr); align-items: center; gap: 48px; }
+article img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 6px 0 var(--shadow); }
+.work-text { display: grid; gap: 8px; }
 h3 { font-size: 33px; }
 .work-text p { text-wrap: pretty; } /* 最後一行不要只剩一兩個字 */
 
@@ -180,7 +170,6 @@ h3 { font-size: 33px; }
 .tags { display: flex; flex-wrap: wrap; align-content: start; gap: 4px; margin-block: 0; padding: 0; list-style: none; }
 .tags li { padding: 0 7px; border: 1px solid; border-radius: 99px; font-size: 16px; line-height: 1.6; color: var(--soft); }
 .note { padding-bottom: 32px; }
-.demo-note { position: absolute; bottom: 6px; font-size: 16px; color: var(--soft); }
 
 #about { background: var(--grass); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-content: center; align-items: start; gap: 40px 64px; padding-block: 56px 0; }
 #about { box-shadow: 0 40px 0 var(--grass); } /* 捲到底回彈時，下面露出來的也是草地 */
@@ -217,6 +206,8 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
 }
 /* 電腦：右邊留給拉桿 */
 @media (min-width: 1201px) {
+  .work:nth-child(even) article { grid-template-columns: minmax(0, 1fr) calc(var(--high) * 16 / 9); }
+  .work:nth-child(even) picture { order: 1; }
   .band { padding-inline: max(64px, (100% - 1280px) / 2) max(172px, (100% - 1280px) / 2); }
 }
 /* 平板和手機：一個作品一個畫面，拉桿改成下方一排按鈕 */
@@ -225,10 +216,7 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
   .hero, #about { padding-bottom: calc(var(--bar) + 24px); }
   .panel { display: block; min-height: 0; padding: 0; }
   .work { display: grid; align-content: center; min-height: 100svh; padding-block: 60px calc(var(--bar) + 12px); scroll-snap-align: start; }
-  article { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 760px; margin-inline: auto; }
-  article img { height: auto; }
-  .work-text { padding: 18px 22px 22px; }
-  .demo-note { position: static; padding-block: 0 calc(var(--bar) + 16px); text-align: center; }
+  article { grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; max-width: 760px; margin-inline: auto; }
   #stops { top: auto; bottom: 0; right: 0; left: 0; flex-direction: row; width: auto; height: var(--bar); padding: 0 max(8px, (100% - 560px) / 2) env(safe-area-inset-bottom); transform: none; background: var(--paper); box-shadow: 0 -3px 0 var(--shadow); }
   #stops::before { inset: 31px max(36px, (100% - 500px) / 2) auto; height: 4px; }
   #stops .pair { display: none; }

@@ -24,7 +24,6 @@ const CONTENT = {
     stopsLabel: '快速前往',
     top: '頂部',
     bottom: '聯絡我',
-    demoNote: '操作畫面中的商品、影片、漫畫、小說和角色，都是為了展示而製作的素材。',
     works: [
       {
         image: 'reader',
@@ -118,7 +117,6 @@ const CONTENT = {
     stopsLabel: 'Jump to',
     top: 'Top',
     bottom: 'Contact',
-    demoNote: 'The products, videos, comics, novels and characters shown on screen were made for these demos.',
     works: [
       {
         image: 'reader',
