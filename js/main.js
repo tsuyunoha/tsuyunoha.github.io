@@ -19,7 +19,7 @@ function showStops(text) {
 
 function showPage(text) {
   document.title = text.title;
-  document.getElementById('intro').innerHTML = text.intro.map(line => `<span>${line}</span>`).join('');
+  document.getElementById('intro').innerHTML = text.intro.map(line => `<span>${line.replaceAll('，', '，<wbr>')}</span>`).join('');
   document.getElementById('about-text').innerHTML = text.about.map(p => `<p>${p}</p>`).join('');
   document.getElementById('work-list').innerHTML = text.works.map(work => card(work, text)).join('');
   // 最後一個作品下面接「看更多作品」

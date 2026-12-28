@@ -1,12 +1,23 @@
 // 捲到指定區塊：稍微超過，彈回來一次就停好
 const main = document.querySelector('main');
 const GLIDE = 520, BACK = 280; // 滑過去和彈回來的時間（毫秒）
-let frame;
+let frame, landing;
 
 function stopScroll() {
   cancelAnimationFrame(frame);
+  clearTimeout(landing);
+  landing = 0;
   main.style.transform = '';
   document.documentElement.classList.remove('gliding');
+}
+
+// 瀏覽器自己滑的時候，停下來一小段時間就算到了
+function landAfter(time) {
+  clearTimeout(landing);
+  landing = setTimeout(() => {
+    stopScroll();
+    markStop();
+  }, time);
 }
 
 function springTo(section) {
@@ -24,6 +35,12 @@ function springTo(section) {
   let began;
   markStop(null, distance); // 小雞和畫面同時出發
   document.documentElement.classList.add('gliding');
+
+  // 手機和平板會自動對齊每一版，自己一格一格捲會被拉回去，所以交給瀏覽器滑
+  if (matchMedia('(max-width: 1200px)').matches) {
+    landAfter(1000);
+    return scrollTo({ top: end, behavior: 'smooth' });
+  }
 
   frame = requestAnimationFrame(function step(now) {
     began ??= now;
@@ -62,7 +79,10 @@ function markStop(event, ahead = 0) {
     else link.removeAttribute('aria-current');
   }
 }
-addEventListener('scroll', markStop, { passive: true });
+addEventListener('scroll', event => {
+  if (landing && document.documentElement.classList.contains('gliding')) landAfter(150);
+  markStop(event);
+}, { passive: true });
 addEventListener('resize', () => {
   markStop();
   walkTo(document.querySelector('#stops [aria-current]'), true);
