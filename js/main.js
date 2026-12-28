@@ -19,16 +19,24 @@ function showLanguage() {
   document.getElementById('intro').innerHTML = text.intro.map(line => `<span>${line}</span>`).join('');
   document.getElementById('about-text').innerHTML = text.about.map(p => `<p>${p}</p>`).join('');
   document.getElementById('work-list').innerHTML = text.works.map(work => `
-    <article>
+    <article id="work-${work.image}">
       ${picture(work, text)}
-      <h3>${work.name}</h3>
-      <p>${work.text}</p>
-      <p class="work-links">
-        ${['online', 'download', 'video', 'source'].filter(key => work[key]).map(key => `<a href="${work[key]}">${text[key]}</a>`).join('')}
-        ${work.soon ? `<span>${text.soon}</span>` : ''}
-      </p>
-      <ul class="tags">${work.tech.map(name => `<li>${name}</li>`).join('')}</ul>
+      <div class="work-text">
+        <p class="made ${work.made}">${text[work.made]}</p>
+        <h3>${work.name}</h3>
+        <p>${work.text}</p>
+        <p class="work-links">
+          ${['online', 'download', 'video', 'source'].filter(key => work[key]).map(key => `<a href="${work[key]}">${text[key]}</a>`).join('')}
+          ${work.soon ? `<span>${text.soon}</span>` : ''}
+        </p>
+        <ul class="tags">${work.tech.map(name => `<li>${name}</li>`).join('')}</ul>
+      </div>
     </article>`).join('');
+  // 右側的點選桿，點了會滑到那個作品
+  const nav = document.getElementById('work-nav');
+  nav.setAttribute('aria-label', text.worksNav);
+  nav.innerHTML = text.works.map(work => `<a href="#work-${work.image}">${work.name}</a>`).join('');
+  document.dispatchEvent(new Event('works-shown'));
   farm.setAttribute('aria-label', text.farmLabel);
   languageButton.setAttribute('aria-label', text.switchLanguage);
   languageButton.title = text.switchLanguage;

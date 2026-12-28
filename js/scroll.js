@@ -11,7 +11,10 @@ function springTo(section) {
   stopScroll();
   const bottom = document.documentElement.scrollHeight - innerHeight;
   const start = scrollY;
-  const end = Math.min(start + section.getBoundingClientRect().top, bottom);
+  const box = section.getBoundingClientRect();
+  // 作品停在畫面中間，其他區塊對齊最上面
+  const space = section.matches('article') ? Math.max(16, (innerHeight - box.height) / 2) : 0;
+  const end = Math.min(start + box.top - space, bottom);
   const distance = end - start;
   if (Math.abs(distance) < 1) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo(0, end);
@@ -40,12 +43,29 @@ function springTo(section) {
   });
 }
 
-for (const link of document.querySelectorAll('a[href^="#"]')) {
-  link.addEventListener('click', event => {
-    event.preventDefault();
-    springTo(document.querySelector(link.hash));
-  });
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  event.preventDefault();
+  springTo(document.querySelector(link.hash));
+});
+// 點選桿上標出現在看到哪個作品
+function markWork() {
+  const middle = innerHeight / 2;
+  const away = article => {
+    const box = article.getBoundingClientRect();
+    return Math.abs((box.top + box.bottom) / 2 - middle);
+  };
+  const now = [...document.querySelectorAll('article')].reduce((a, b) => away(b) < away(a) ? b : a);
+  for (const link of document.querySelectorAll('#work-nav a')) {
+    if (link.hash === `#${now.id}`) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
 }
+addEventListener('scroll', markWork, { passive: true });
+addEventListener('resize', markWork);
+document.addEventListener('works-shown', markWork);
+markWork();
 // 離開最上面以後才出現返回頂部的按鈕；手機上往下讀時先收起來，不擋到內容
 let lastY = scrollY;
 function showTopButton() {

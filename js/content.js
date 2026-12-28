@@ -22,10 +22,14 @@ const CONTENT = {
     video: '操作影片',
     soon: '整理中，即將公開',
     imageLabel: '操作畫面',
+    worksNav: '選擇作品',
+    hand: '自己親手寫',
+    ai: '和 AI 協作',
     demoNote: '操作畫面中的商品、影片、漫畫、小說和角色，都是為了展示而製作的素材。',
     works: [
       {
         image: 'reader',
+        made: 'ai',
         animated: true,
         name: 'Ho-Kua-Book 好看冊',
         text: '電腦和手機都能用的輕小說閱讀器。閱讀進度會自動同步，在電腦看到一半，拿起手機就能接著看，沒有網路也能閱讀。',
@@ -36,6 +40,7 @@ const CONTENT = {
       },
       {
         image: 'box',
+        made: 'ai',
         animated: true,
         name: 'Ho-Kua-Box 好看櫃',
         text: 'Windows 上的漫畫和影片管理器。把電腦裡的檔案放在一起，自動做好封面，點開就能看，還能用標籤分類、移動和整理檔案，不需要網路。',
@@ -45,6 +50,7 @@ const CONTENT = {
       },
       {
         image: 'macro',
+        made: 'ai',
         name: 'NookLoop',
         text: 'Windows 鍵盤與滑鼠巨集工具，錄一次操作，就能在前景或背景重複執行，也能等畫面出現指定的文字或圖片再動作。',
         tech: ['C#', 'JavaScript', 'WebView2'],
@@ -53,6 +59,7 @@ const CONTENT = {
       },
       {
         image: 'store',
+        made: 'hand',
         animated: true,
         name: 'JD Store 電商網站',
         text: '有購物車、訂單管理和管理員後台的電子商務網站，是我第一個從零開始獨立開發的全端專案。',
@@ -62,6 +69,7 @@ const CONTENT = {
       },
       {
         image: 'downloader',
+        made: 'ai',
         animated: true,
         name: 'Video Downloader',
         text: '下載網頁影片的 Chrome 擴充功能，按 Ctrl+Q 就能直接下載最高畫質。',
@@ -71,6 +79,7 @@ const CONTENT = {
       },
       {
         image: 'prompts',
+        made: 'ai',
         animated: true,
         name: '角色提詞庫',
         text: '一個圖文筆記本，用標籤整理角色的提詞、封面和參考圖，編輯後自動儲存。',
@@ -114,10 +123,14 @@ const CONTENT = {
     video: 'Demo video',
     soon: 'Coming soon',
     imageLabel: 'screen recording',
+    worksNav: 'Jump to a project',
+    hand: 'Coded by hand',
+    ai: 'Built with AI',
     demoNote: 'The products, videos, comics, novels and characters shown on screen were made for these demos.',
     works: [
       {
         image: 'reader',
+        made: 'ai',
         animated: true,
         name: 'Ho-Kua-Book',
         text: 'A light novel reader for both computers and phones. Your reading progress syncs automatically, so you can stop on one device and pick up on the other. It works offline too.',
@@ -128,6 +141,7 @@ const CONTENT = {
       },
       {
         image: 'box',
+        made: 'ai',
         animated: true,
         name: 'Ho-Kua-Box',
         text: 'A Windows app that keeps your comics and videos together. It makes the covers for you, opens both right in the app, and lets you tag, move and tidy up the files. No internet needed.',
@@ -137,6 +151,7 @@ const CONTENT = {
       },
       {
         image: 'macro',
+        made: 'ai',
         name: 'NookLoop',
         text: 'A keyboard and mouse macro tool for Windows. Record your input once and replay it in the foreground or background, or wait until a certain text or image shows up on screen. Interface in Chinese.',
         tech: ['C#', 'JavaScript', 'WebView2'],
@@ -145,6 +160,7 @@ const CONTENT = {
       },
       {
         image: 'store',
+        made: 'hand',
         animated: true,
         name: 'JD Store',
         text: 'An online store with a shopping cart, order management and an admin area. It was the first full-stack project I built on my own from scratch.',
@@ -154,6 +170,7 @@ const CONTENT = {
       },
       {
         image: 'downloader',
+        made: 'ai',
         animated: true,
         name: 'Video Downloader',
         text: 'A Chrome extension that downloads videos from web pages. Press Ctrl+Q to get the highest quality right away. Interface in Chinese.',
@@ -163,6 +180,7 @@ const CONTENT = {
       },
       {
         image: 'prompts',
+        made: 'ai',
         animated: true,
         name: 'Character Prompt Library',
         text: 'An illustrated notebook for character prompts, covers and reference images. Organized with tags and saved automatically. Interface in Chinese.',
