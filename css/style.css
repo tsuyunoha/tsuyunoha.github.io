@@ -37,7 +37,10 @@
   --post: #3f2c22;
 }
 * { box-sizing: border-box; min-width: 0; }
-html { background: var(--grass); }
+html { background: var(--grass); scroll-snap-type: y proximity; }
+html.gliding { scroll-snap-type: none; }
+.hero, .panel, #about { min-height: 100svh; scroll-snap-align: start; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 body {
   margin: 0;
   background: var(--sky);
@@ -111,50 +114,75 @@ h1 { font-size: clamp(42px, 5vw, 80px); white-space: nowrap; text-indent: .012em
   90% { transform: translateY(-4px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .jump { animation: none; }
-  .knob { transition: none; }
+  .jump, #stops svg, .smoke rect { animation: none !important; }
+  .knob, .window, .paper, .flap { transition: none; }
 }
 
-#works { background: var(--straw); padding-block: 28px 48px; }
-/* 一個作品一橫條：左邊大圖、右邊介紹，最右邊是點選桿 */
-.works { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 32px; margin-top: 18px; }
-#work-list { display: grid; gap: 40px; }
+#works { position: relative; background: var(--straw); }
+/* 一版兩個作品，剛好一個畫面；每個都是左邊大圖、右邊介紹 */
+.panel { --high: clamp(240px, (100svh - 108px) / 2, 432px); display: grid; align-content: center; gap: 24px; padding-block: 36px; }
+.work { display: contents; }
 article {
   display: grid;
-  grid-template-columns: minmax(0, 13fr) minmax(0, 7fr);
+  grid-template-columns: calc(var(--high) * 16 / 9) minmax(0, 1fr);
+  min-height: var(--high);
   background: var(--paper);
   border-radius: 16px;
   box-shadow: 0 5px 0 var(--line);
   overflow: hidden;
 }
 article img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.work-text { display: grid; align-content: center; gap: 12px; padding: 24px 28px; }
+.work-text { display: grid; align-content: center; gap: 10px; padding: 16px 28px; }
 h3 { font-size: 26px; }
 .made { justify-self: start; padding: 1px 12px; border-radius: 99px; font-size: 14px; font-weight: 500; }
 .made.hand { background: var(--wood); color: var(--on-wood); }
 .made.ai { background: var(--straw); color: var(--ink); }
 
-/* 點選桿：一根木樁串起每個作品的圓點 */
-#work-nav { position: sticky; top: 50vh; transform: translateY(-50%); align-self: start; display: grid; }
-#work-nav::before { content: ""; position: absolute; left: 9px; top: 22px; bottom: 22px; width: 6px; border-radius: 3px; background: var(--board-line); }
-#work-nav a { position: relative; display: flex; align-items: center; min-height: 48px; padding-left: 34px; font-size: 15px; line-height: 1.3; word-break: keep-all; color: var(--soft); text-decoration: none; }
-#work-nav a::before { content: ""; box-sizing: border-box; position: absolute; left: 0; top: calc(50% - 12px); width: 24px; height: 24px; border: 4px solid var(--wood); border-radius: 50%; background: var(--paper); }
-#work-nav a:hover { color: var(--wood); text-decoration: underline; }
-#work-nav a[aria-current] { color: var(--ink); font-weight: 800; }
-#work-nav a[aria-current]::before { background: var(--wood); }
+/* 拉桿：頂部是屋子，作品是蛋（看到時孵成跳動的雞），底部是信件 */
+#stops {
+  position: fixed; z-index: 2; top: 50%; right: max(16px, (100vw - 1280px) / 2 - 228px);
+  display: grid; width: 204px; padding: 8px; transform: translateY(-50%);
+  background: var(--paper); border-radius: 18px; box-shadow: 0 5px 0 var(--shadow);
+}
+#stops a { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 4px 6px; border-radius: 12px; font-size: 14px; line-height: 1.35; color: var(--soft); text-decoration: none; }
+#stops a > span > span { display: block; }
+#stops a:hover { background: var(--straw); }
+#stops a[aria-current] { background: var(--straw); color: var(--ink); font-weight: 800; }
+#stops svg { flex: none; width: 40px; height: 40px; overflow: visible; }
+#stops .one { display: none; }
+/* <use> 裡的圖只能用繼承的變數控制 */
+#stops a { --shell: 1; --hen: 0; --smoke: 0; --window: #8fb7c4; --paper-up: 0; --flap: 1; }
+#stops a[aria-current] { --shell: 0; --hen: 1; --smoke: 1; --window: #ffd34d; --paper-up: -11px; --flap: 0; }
+.shell { opacity: var(--shell); }
+.hen { opacity: var(--hen); }
+.smoke { opacity: var(--smoke); }
+.window { fill: var(--window); transition: fill .4s; }
+.paper { transform: translateY(var(--paper-up)); transition: transform .4s .15s ease-out; }
+.flap { transform: scaleY(var(--flap)); transform-origin: 0 14px; transition: transform .25s; }
+#stops .egg:hover svg { animation: wobble .5s; }
+#stops .egg[aria-current] svg { animation: hop .55s 3 ease-out; }
+#stops .house[aria-current] svg { animation: settle .5s ease-out; }
+#stops .letter[aria-current] svg { animation: deliver .6s ease-out; }
+.smoke rect { animation: smoke 2.4s infinite ease-out; }
+.smoke rect + rect { animation-delay: 1.2s; }
+@keyframes hop { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) rotate(-6deg); } 80% { transform: scale(1.08, .9); } }
+@keyframes wobble { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+@keyframes settle { 0% { transform: scale(.8, 1.2); } 50% { transform: scale(1.15, .88); } 100% { transform: none; } }
+@keyframes deliver { 0% { transform: translateX(26px) rotate(14deg); } 70% { transform: translateX(-3px) rotate(-3deg); } 100% { transform: none; } }
+@keyframes smoke { 0% { transform: none; opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(4px, -12px); opacity: 0; } }
 .work-links { display: flex; flex-wrap: wrap; gap: 0 14px; align-content: start; font-size: 15px; }
 .work-links a, .work-links span { padding-block: 4px; }
 .work-links span { color: var(--soft); }
 .tags { display: flex; flex-wrap: wrap; align-content: start; gap: 4px; margin-block: 0; padding: 0; list-style: none; }
 .tags li { padding: 0 7px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; line-height: 1.65; color: var(--soft); }
-.note { margin-top: 32px; }
-.demo-note { margin-top: 6px; font-size: 14px; color: var(--soft); }
+.note { padding-bottom: 32px; }
+.demo-note { position: absolute; bottom: 6px; font-size: 13px; color: var(--soft); }
 
-#about { background: var(--grass); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 40px 64px; padding-block: 56px 0; }
+#about { background: var(--grass); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-content: center; align-items: start; gap: 40px 64px; padding-block: 56px 0; }
 #about { box-shadow: 0 40px 0 var(--grass); } /* 捲到底回彈時，下面露出來的也是草地 */
 #about h2 { margin-bottom: 18px; }
-#about p + p { margin-top: 14px; }
-#about-text { font-size: 18px; max-width: 42em; padding-bottom: 56px; }
+#about-text p + p { margin-top: 14px; }
+#about-text { font-size: 18px; max-width: 42em; padding-bottom: 20px; }
 /* 聯絡方式是立在草地上的木牌，兩根木樁一直插到最底下 */
 .contact {
   position: relative;
@@ -175,13 +203,6 @@ dl { margin-top: 18px; }
 dt { font-size: 15px; }
 dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
 
-#back-to-top { position: fixed; z-index: 2; right: 24px; bottom: 20px; visibility: hidden; -webkit-tap-highlight-color: transparent; }
-#back-to-top.show { visibility: visible; }
-#back-to-top svg { display: block; width: 48px; height: 56px; }
-.block { fill: var(--wood); }
-.block-side { fill: var(--shadow); }
-.arrow { fill: var(--on-wood); }
-
 /* 畫面較窄時，太陽、月亮和星星排在最上面一列，不擋到文字 */
 @media (max-width: 1100px) {
   .hero { padding-top: 84px; }
@@ -190,20 +211,29 @@ dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
   .cloud:nth-of-type(3) { left: calc(4vw + 76px); top: 24px; width: 64px; }
   .cloud:nth-of-type(2), .cloud:nth-of-type(4) { display: none; }
 }
-/* 寬螢幕把點選桿放到右邊的空白處，作品就能更大 */
-@media (min-width: 1680px) {
-  .works { margin-right: -182px; }
+/* 電腦：右邊留給拉桿 */
+@media (min-width: 1201px) {
+  .band { padding-right: max(244px, (100% - 1280px) / 2); }
 }
-/* 較窄時，介紹移到圖片下面 */
-@media (max-width: 1100px) {
-  article { grid-template-columns: minmax(0, 1fr); }
+/* 平板和手機：一個作品一個畫面，拉桿改成下方一排按鈕 */
+@media (max-width: 1200px) {
+  :root { --bar: calc(60px + env(safe-area-inset-bottom)); }
+  .hero, #about { padding-bottom: calc(var(--bar) + 24px); }
+  .panel { display: block; min-height: 0; padding: 0; }
+  .work { display: grid; align-content: center; min-height: 100svh; padding-block: 16px calc(var(--bar) + 16px); scroll-snap-align: start; }
+  article { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 760px; margin-inline: auto; }
+  article img { height: auto; }
+  .work-text { padding: 18px 22px 22px; }
+  .demo-note { position: static; padding-block: 0 calc(var(--bar) + 16px); text-align: center; }
+  #stops { top: auto; bottom: 0; right: 0; left: 0; width: auto; height: var(--bar); padding: 4px max(4px, (100% - 560px) / 2) env(safe-area-inset-bottom); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); transform: none; border-radius: 0; box-shadow: 0 -3px 0 var(--shadow); }
+  #stops a { justify-content: center; min-height: 0; padding: 0; }
+  #stops a > span { display: none; }
+  #stops svg { width: 36px; height: 36px; }
+  #stops .pair { display: none; }
+  #stops .one { display: flex; }
 }
 @media (max-width: 640px) {
-  .hero, #about, .works { grid-template-columns: minmax(0, 1fr); }
-  #work-nav { display: none; }
-  #work-list { gap: 24px; }
-  .work-text { padding: 18px 20px; }
-  .hero { padding-bottom: 28px; }
+  .hero, #about { grid-template-columns: minmax(0, 1fr); }
   .links { column-gap: 18px; }
   .hills { height: 20%; }
   #about { row-gap: 0; }
@@ -211,5 +241,4 @@ dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
   .contact dt { margin-inline: -24px; padding-inline: 24px; }
   #about { padding-top: 40px; }
   h2 { font-size: 30px; }
-  #back-to-top { right: 12px; bottom: 4px; }
 }

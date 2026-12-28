@@ -5,16 +5,14 @@ let frame;
 function stopScroll() {
   cancelAnimationFrame(frame);
   main.style.transform = '';
+  document.documentElement.classList.remove('gliding');
 }
 
 function springTo(section) {
   stopScroll();
   const bottom = document.documentElement.scrollHeight - innerHeight;
   const start = scrollY;
-  const box = section.getBoundingClientRect();
-  // 作品停在畫面中間，其他區塊對齊最上面
-  const space = section.matches('article') ? Math.max(16, (innerHeight - box.height) / 2) : 0;
-  const end = Math.min(start + box.top - space, bottom);
+  const end = Math.min(start + section.getBoundingClientRect().top, bottom);
   const distance = end - start;
   if (Math.abs(distance) < 1) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo(0, end);
@@ -25,14 +23,15 @@ function springTo(section) {
   const speed = 6.5;
   const wave = speed * Math.sqrt(1 - damping ** 2);
   let began;
+  document.documentElement.classList.add('gliding');
 
   frame = requestAnimationFrame(function step(now) {
     began ??= now;
     const t = (now - began) / 1000;
     const left = Math.exp(-damping * speed * t) * (Math.cos(wave * t) + damping * speed / wave * Math.sin(wave * t));
     if (t > 1.6) {
-      main.style.transform = '';
-      return scrollTo(0, end);
+      scrollTo(0, end);
+      return stopScroll();
     }
     const y = end - distance * left;
     scrollTo(0, y);
@@ -49,32 +48,20 @@ document.addEventListener('click', event => {
   event.preventDefault();
   springTo(document.querySelector(link.hash));
 });
-// 點選桿上標出現在看到哪個作品
-function markWork() {
-  const middle = innerHeight / 2;
-  const away = article => {
-    const box = article.getBoundingClientRect();
-    return Math.abs((box.top + box.bottom) / 2 - middle);
-  };
-  const now = [...document.querySelectorAll('article')].reduce((a, b) => away(b) < away(a) ? b : a);
-  for (const link of document.querySelectorAll('#work-nav a')) {
-    if (link.hash === `#${now.id}`) link.setAttribute('aria-current', 'true');
+// 在拉桿上標出現在看到哪一版；手機和電腦顯示的按鈕不同，只看有顯示的
+function markStop() {
+  const links = [...document.querySelectorAll('#stops a')].filter(link => link.offsetParent);
+  // 信件連到聯絡木牌，但整個「關於我」都算到底了
+  const area = link => document.querySelector(link.hash === '#contact' ? '#about' : link.hash);
+  const now = links.findLast(link => area(link).getBoundingClientRect().top <= innerHeight / 2) ?? links[0];
+  for (const link of document.querySelectorAll('#stops a')) {
+    if (link === now) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
 }
-addEventListener('scroll', markWork, { passive: true });
-addEventListener('resize', markWork);
-document.addEventListener('works-shown', markWork);
-markWork();
-// 離開最上面以後才出現返回頂部的按鈕；手機上往下讀時先收起來，不擋到內容
-let lastY = scrollY;
-function showTopButton() {
-  const atBottom = scrollY > document.documentElement.scrollHeight - innerHeight - 20;
-  const reading = matchMedia('(max-width: 640px)').matches && scrollY >= lastY && !atBottom;
-  document.getElementById('back-to-top').classList.toggle('show', scrollY > 300 && !reading);
-  lastY = scrollY;
-}
-addEventListener('scroll', showTopButton, { passive: true });
-showTopButton();
+addEventListener('scroll', markStop, { passive: true });
+addEventListener('resize', markStop);
+document.addEventListener('stops-shown', markStop);
+markStop();
 // 捲到一半時，使用者自己捲動就停下來
 for (const type of ['wheel', 'touchstart', 'keydown']) addEventListener(type, stopScroll, { passive: true });
