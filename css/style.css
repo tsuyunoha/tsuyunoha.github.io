@@ -35,7 +35,7 @@
   --post: #4d3527;
 }
 * { box-sizing: border-box; min-width: 0; }
-html { background: var(--grass); }
+html { background: var(--grass); overflow-x: clip; }
 .hero, .work, #about { min-height: 100svh; scroll-snap-align: start; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 body {
@@ -223,8 +223,10 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
   .work { padding-block: 60px calc(var(--bar) + 12px); }
   .more { margin-top: 16px; }
   article { grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; max-width: clamp(350px, (100svh - 480px) * 16 / 9, 760px); margin-inline: auto; }
-  #stops { top: auto; bottom: 0; right: 0; left: 0; flex-direction: row; width: auto; height: var(--bar); padding: 0 max(8px, (100% - 560px) / 2) env(safe-area-inset-bottom); transform: none; background: var(--paper); box-shadow: 0 -3px 0 var(--shadow); }
-  #stops::before { inset: 31px max(36px, (100% - 500px) / 2) auto; height: 4px; }
+  /* 線的兩端都留空，圖和動畫才不會超出畫面，把整頁撐寬 */
+  #stops { top: auto; bottom: env(safe-area-inset-bottom); right: auto; left: 50%; flex-direction: row; width: min(420px, 100% - 84px); height: 66px; transform: translateX(-50%); }
+  #stops::before { inset: 31px 24px auto; height: 4px; }
+  #stops .node { flex: 0 1 44px; }
   #stops .house, .house .art { width: 48px; height: 48px; }
   #stops .letter, .letter .art { width: 32px; height: 46px; }
   html { scroll-snap-type: y proximity; }
@@ -232,7 +234,11 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
 }
 @media (max-width: 640px) {
   .hero, #about { grid-template-columns: minmax(0, 1fr); }
-  .links { column-gap: 18px; }
+  .links { column-gap: 18px; margin-top: 4px; }
+  /* 第一頁剛好一個畫面，牧場不會被下面的線蓋住 */
+  .hero { align-content: start; padding-bottom: var(--bar); }
+  .intro { gap: 8px; }
+  #farm { max-height: max(170px, 100svh - 486px); }
   .hills { height: 20%; }
   #about { row-gap: 0; }
   .contact { padding-inline: 24px; }
@@ -241,6 +247,7 @@ dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
   body { font-size: 19px; }
   h2, .more-page h1 { font-size: 36px; }
   h3 { font-size: 32px; }
+  article img { max-height: max(130px, 100svh - 455px); object-fit: cover; object-position: top; } /* 矮的手機也放得下 */
   .work-text { gap: 8px; }
   .work-text > p { font-size: 20px; }
   #about-text { font-size: 20px; }
