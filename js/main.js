@@ -28,22 +28,26 @@ const card = (work, text) => `
     </article>
   </div>`;
 
-// 拉桿：電腦上一顆蛋是一版（兩個作品），手機上一顆蛋是一個作品
+// 拉桿：電腦上一朵花是一版（兩個作品），手機上一朵花是一個作品
 function showStops(text, pairs) {
-  const stop = (kind, target, icon, names) => `
+  const stop = (kind, target, picture, names) => `
     <a class="${kind}" href="#${target}" aria-label="${names.join('、')}">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#${icon}"/></svg>
-      <span>${names.map(name => `<span>${name}</span>`).join('')}</span>
+      <span class="names">${names.map(name => `<span>${name}</span>`).join('')}</span>
+      <span class="art" data-art="${picture}"></span>
     </a>`;
   const short = work => work.short ?? work.name;
   const nav = document.getElementById('stops');
   nav.setAttribute('aria-label', text.stopsLabel);
   nav.innerHTML = [
+    '<div class="road down" data-art="roadDown"></div><div class="road across" data-art="roadAcross"></div>',
     stop('house', 'top', 'house', [text.top]),
-    ...pairs.map((pair, i) => stop('egg pair', `works-${i + 1}`, 'hen', pair.map(short))),
-    ...text.works.map(work => stop('egg one', `work-${work.image}`, 'hen', [short(work)])),
-    stop('letter', 'contact', 'letter', [text.bottom]),
+    ...pairs.map((pair, i) => stop('pair', `works-${i + 1}`, `flower${i % 3}`, pair.map(short))),
+    ...text.works.map((work, i) => stop('one', `work-${work.image}`, `flower${i % 3}`, [short(work)])),
+    stop('letter', 'contact', 'mailbox', [text.bottom]),
+    '<div id="walker" data-art="walkers"></div>',
+    '<svg id="mail" viewBox="0 0 24 17" aria-hidden="true"><path fill="#fffdf6" stroke="#c99660" d="M1 1h22v15H1z"/><path fill="none" stroke="#c99660" d="M1 1l11 9L23 1"/><path fill="#d5533f" d="M10 7h4v4h-4z"/></svg>',
   ].join('');
+  dressStops();
   document.dispatchEvent(new Event('stops-shown'));
 }
 
@@ -69,7 +73,7 @@ function showLanguage() {
 function showMode() {
   const night = page.dataset.mode === 'night';
   modeButton.setAttribute('aria-checked', night);
-  drawFarm(farm, night);
+  dressStops(drawFarm(farm, night));
 }
 
 languageButton.addEventListener('click', () => {
