@@ -173,9 +173,6 @@ function drawFarm(svg, night) {
   const around = cubes => cubes.map(([x, y, z, w, d, h, c]) => [-x - w, -y - d, z, w, d, h, c]);
   const walker = cubes => sketch([['foot', [cubes[0]]], ['foot', [cubes[1]]], ['bird', cubes.slice(2)]]);
   const [smokeX, smokeY] = point(2.3, .7, 4.2).split(',');
-  const tiles = (count, at) => sketch([['', Array.from({ length: count }, (_, i) => at(i)).flat()]]);
-  const tile = (x, y, c) => [x, y, -.3, 1, 1, .3, c];
-  const dirt = i => i % 2 ? '#e5cb98' : '#dfc38d', grass = i => i % 2 ? '#a3cb66' : '#9bc45e';
   return {
     house: sketch([
       ['', [...barn.filter((_, i) => i !== 6 && i !== 8), [2.1, .5, 2.4, .4, .4, 1.5, '#8f3d2c']]],
@@ -188,9 +185,6 @@ function drawFarm(svg, night) {
       ['', [[.35, .3, 0, .25, .25, 1, '#8a5f3e'], [0, 0, 1, 1, .85, .75, RED], [.12, 0, 1.75, .76, .85, .18, shade(RED, 1.1)], [.15, .85, 1.35, .7, .03, .14, DARK]]],
       ['flag', [[1, .15, 1.3, .06, .12, .7, '#f7cf55'], [1, .15, 1.8, .06, .45, .25, '#f7cf55']]],
     ], { slot: [.5, .9, 1.4] }),
-    ...Object.fromEntries(['#f2ada2', '#fffaf0', '#e98a6b'].map((c, i) => [`flower${i}`, sketch([['', flower(c)]])])),
     walkers: [['front', chicken], ['left', turn(chicken)], ['back', around(chicken)]].map(([face, cubes]) => `<div class="${face}">${walker(cubes)}</div>`).join(''),
-    roadDown: tiles(48, i => [tile(i, i, dirt(i)), tile(i + 1, i, grass(i)), tile(i, i + 1, grass(i))]),
-    roadAcross: tiles(46, i => [tile(i, -i, dirt(i)), tile(i + 1, -i, grass(i)), tile(i, -i - 1, grass(i))]),
   };
 }

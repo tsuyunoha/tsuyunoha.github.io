@@ -44,26 +44,27 @@ body {
   margin: 0;
   background: var(--sky);
   color: var(--ink);
-  font: 17px/1.75 'Chiron GoRound TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  font: 21px/1.6 Iansui, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  font-synthesis: none; /* 芫荽只有一種粗細，不讓瀏覽器硬加粗 */
   overflow-x: clip;
 }
 .band { padding-inline: max(20px, 4vw, calc((100% - 1280px) / 2)); }
 h1, h2, h3, p, dl, dd { margin: 0; }
 h1, h2, h3 { font-weight: 800; line-height: 1.2; }
-h2 { font-size: 34px; }
+h2 { font-size: 44px; }
 a { color: var(--wood); font-weight: 500; text-underline-offset: 4px; }
 a:focus-visible { outline: 3px solid var(--wood); outline-offset: 4px; border-radius: 4px; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-items: center; gap: 16px; padding-block: 56px 40px; position: relative; }
 .hero > :not(.sky, .tools) { position: relative; }
 .intro { display: grid; gap: 14px; }
-h1 { font-size: clamp(42px, 5vw, 80px); white-space: nowrap; text-indent: .012em; }
+h1 { font-size: clamp(48px, 5.6vw, 92px); white-space: nowrap; text-indent: .012em; }
 .leaf { width: .68em; height: .64em; margin-left: .1em; vertical-align: .32em; }
-.role { font-size: 24px; font-weight: 500; color: var(--wood); }
+.role { font-size: 30px; font-weight: 500; color: var(--wood); }
 /* 一句一行；放不下時在逗號或空格處換行，不拆開詞 */
 #intro span { display: block; text-wrap: balance; word-break: keep-all; }
 .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; margin-top: 10px; }
-.small { font-size: 15px; }
+.small { font-size: 19px; }
 .button { background: var(--wood); color: var(--on-wood); padding: 9px 24px; border-radius: 10px; text-decoration: none; }
 
 /* 天空：白天是太陽和雲，晚上是月亮和星星 */
@@ -88,8 +89,8 @@ h1 { font-size: clamp(42px, 5vw, 80px); white-space: nowrap; text-indent: .012em
 /* 語言和日夜是同一套開關 */
 .tools button { font-family: inherit; padding: 0; border: 0; border-radius: 20px; background: none; }
 .tools svg { display: block; width: 76px; height: 40px; }
-.tools text { font-size: 14px; font-weight: 800; text-anchor: middle; fill: #3d2b1f; }
-.tools .now-zh, .tools .other-zh { font-size: 16px; }
+.tools text { font-size: 16px; font-weight: 800; text-anchor: middle; fill: #3d2b1f; }
+.tools .now-zh, .tools .other-zh { font-size: 19px; }
 #mode .track { fill: #a9d8e6; }
 #language .track { fill: #b9d98a; }
 .tiny-cloud { fill: #fffdf6; }
@@ -119,7 +120,7 @@ h1 { font-size: clamp(42px, 5vw, 80px); white-space: nowrap; text-indent: .012em
 
 #works { position: relative; background: var(--straw); }
 /* 一版兩個作品，剛好一個畫面；每個都是左邊大圖、右邊介紹 */
-.panel { --high: clamp(240px, (100svh - 108px) / 2, 432px); display: grid; align-content: center; gap: 24px; padding-block: 36px; }
+.panel { --high: clamp(240px, (100svh - 108px) / 2, 432px); display: grid; align-content: center; gap: 24px; padding-block: 16px; }
 .work { display: contents; }
 article {
   display: grid;
@@ -131,30 +132,27 @@ article {
   overflow: hidden;
 }
 article img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.work-text { display: grid; align-content: center; gap: 10px; padding: 16px 28px; }
-h3 { font-size: 26px; }
-.made { justify-self: start; padding: 1px 12px; border-radius: 99px; font-size: 14px; font-weight: 500; }
+.work-text { display: grid; align-content: center; gap: 8px; padding: 12px 28px; }
+h3 { font-size: 33px; }
+.made { justify-self: start; padding: 1px 12px; border-radius: 99px; font-size: 17px; font-weight: 500; }
 .made.hand { background: var(--wood); color: var(--on-wood); }
 .made.ai { background: var(--straw); color: var(--ink); }
 
-/* 拉桿：左邊是小雞走的路，右邊是名稱；頂部有牠的家，底部有信箱 */
+/* 拉桿：一條線，頂部是小屋，中間是節點，底部是信箱，小雞在線上走 */
 #stops {
-  position: fixed; z-index: 2; top: 50%; right: max(16px, (100vw - 1280px) / 2 - 228px);
-  display: grid; width: 204px; padding: 8px; transform: translateY(-50%);
-  background: var(--paper); border-radius: 18px; box-shadow: 0 5px 0 var(--shadow);
+  position: fixed; z-index: 2; top: 50%; right: 0;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+  width: 76px; height: min(64vh, 520px); transform: translateY(-50%);
 }
-#stops a { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 66px; margin-left: 58px; padding: 4px 6px; border-radius: 12px; font-size: 14px; line-height: 1.35; color: var(--soft); text-decoration: none; }
-.names > span { display: block; }
-#stops a:hover, #stops a[aria-current] { background: var(--straw); }
-#stops a[aria-current] { color: var(--ink); font-weight: 800; }
+#stops::before { content: ""; position: absolute; inset: 60px 36px 48px; border-radius: 2px; background: var(--wood); }
+#stops a { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+#stops :is(.pair, .one)::before { content: ""; width: 16px; height: 16px; background: var(--paper); border: 4px solid var(--wood); border-radius: 50%; transition: transform .15s; }
+#stops a:hover::before { transform: scale(1.4); }
 #stops svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.road { position: absolute; inset: 0 auto 0 8px; width: 58px; overflow: hidden; border-radius: 18px 0 0 18px; }
-#stops .road svg { height: auto; margin-top: -14px; }
-.house .art { width: 58px; height: 58px; }
-.letter .art { width: 34px; height: 50px; }
-:is(.pair, .one) .art { position: absolute; left: -54px; width: 14px; height: 18px; }
-#stops :is(.one, .across) { display: none; }
-#walker { position: absolute; left: 0; top: 0; width: 38px; height: 46px; margin: -44px 0 0 -19px; transform-origin: 50% 96%; pointer-events: none; transition: opacity .15s; }
+#stops .house, .house .art { width: 66px; height: 66px; }
+#stops .letter, .letter .art { width: 42px; height: 60px; }
+#stops .one { display: none; }
+#walker { position: absolute; left: 0; top: 0; width: 42px; height: 50px; margin: -48px 0 0 -21px; transform-origin: 50% 96%; pointer-events: none; transition: opacity .15s; }
 #walker > div { display: none; height: 100%; }
 #walker[data-face="front"] .front, #walker[data-face="left"] .left, #walker[data-face="back"] .back { display: block; }
 .home #walker { opacity: 0; }
@@ -177,19 +175,19 @@ h3 { font-size: 26px; }
 @keyframes hop { 40% { transform: translateY(-16px); } }
 @keyframes gulp { 30% { transform: scale(1.15, .85); } 60% { transform: scale(.94, 1.08); } }
 @keyframes smoke { 0% { transform: none; opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(14px, -44px); opacity: 0; } }
-.work-links { display: flex; flex-wrap: wrap; gap: 0 14px; align-content: start; font-size: 15px; }
-.work-links a, .work-links span { padding-block: 4px; }
+.work-links { display: flex; flex-wrap: wrap; gap: 0 14px; align-content: start; font-size: 19px; }
+.work-links a, .work-links span { padding-block: 2px; }
 .work-links span { color: var(--soft); }
 .tags { display: flex; flex-wrap: wrap; align-content: start; gap: 4px; margin-block: 0; padding: 0; list-style: none; }
-.tags li { padding: 0 7px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; line-height: 1.65; color: var(--soft); }
+.tags li { padding: 0 7px; border: 1px solid var(--line); border-radius: 99px; font-size: 16px; line-height: 1.6; color: var(--soft); }
 .note { padding-bottom: 32px; }
-.demo-note { position: absolute; bottom: 6px; font-size: 13px; color: var(--soft); }
+.demo-note { position: absolute; bottom: 6px; font-size: 16px; color: var(--soft); }
 
 #about { background: var(--grass); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-content: center; align-items: start; gap: 40px 64px; padding-block: 56px 0; }
 #about { box-shadow: 0 40px 0 var(--grass); } /* 捲到底回彈時，下面露出來的也是草地 */
 #about h2 { margin-bottom: 18px; }
 #about-text p + p { margin-top: 14px; }
-#about-text { font-size: 18px; max-width: 42em; padding-bottom: 20px; }
+#about-text { font-size: 22px; max-width: 42em; padding-bottom: 20px; }
 /* 聯絡方式是立在草地上的木牌，兩根木樁一直插到最底下 */
 .contact {
   position: relative;
@@ -207,8 +205,8 @@ h3 { font-size: 26px; }
 /* 每一項是一塊木板，中間隔一條縫 */
 .contact dt { margin: 16px -36px 0; padding: 12px 36px 0; border-top: 3px solid var(--board-line); }
 dl { margin-top: 18px; }
-dt { font-size: 15px; }
-dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
+dt { font-size: 19px; }
+dd { font-size: 24px; overflow-wrap: anywhere; margin-bottom: 10px; }
 
 /* 畫面較窄時，太陽、月亮和星星排在最上面一列，不擋到文字 */
 @media (max-width: 1100px) {
@@ -220,7 +218,9 @@ dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
 }
 /* 電腦：右邊留給拉桿 */
 @media (min-width: 1201px) {
-  .band { padding-right: max(244px, (100% - 1280px) / 2); }
+  .band { padding-inline: max(124px, (100% - 1280px) / 2); }
+  /* 日夜開關和拉桿一樣寬，對齊成同一條直線 */
+  .tools, #stops { right: max(24px, (100% - 1800px) / 2); }
 }
 /* 平板和手機：一個作品一個畫面，拉桿改成下方一排按鈕 */
 @media (max-width: 1200px) {
@@ -232,16 +232,12 @@ dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
   article img { height: auto; }
   .work-text { padding: 18px 22px 22px; }
   .demo-note { position: static; padding-block: 0 calc(var(--bar) + 16px); text-align: center; }
-  #stops { top: auto; bottom: 0; right: 0; left: 0; width: auto; height: var(--bar); padding: 0 max(4px, (100% - 560px) / 2) env(safe-area-inset-bottom); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); transform: none; border-radius: 0; box-shadow: 0 -3px 0 var(--shadow); }
-  #stops a { justify-content: center; min-height: 0; margin: 0; padding: 0; }
-  #stops a:hover, #stops a[aria-current] { background: none; }
-  .names, #stops :is(.pair, .down) { display: none; }
-  #stops .one { display: flex; }
-  #stops .across { display: block; inset: 14px 0 auto; width: auto; height: 46px; border-radius: 0; }
-  #stops .across svg { width: auto; height: 46px; margin: 0; }
-  .one .art { position: static; }
-  .house .art { width: 46px; height: 46px; }
-  .letter .art { width: 28px; height: 42px; }
+  #stops { top: auto; bottom: 0; right: 0; left: 0; flex-direction: row; width: auto; height: var(--bar); padding: 0 max(8px, (100% - 560px) / 2) env(safe-area-inset-bottom); transform: none; background: var(--paper); box-shadow: 0 -3px 0 var(--shadow); }
+  #stops::before { inset: 31px max(36px, (100% - 500px) / 2) auto; height: 4px; }
+  #stops .pair { display: none; }
+  #stops .one { display: grid; }
+  #stops .house, .house .art { width: 48px; height: 48px; }
+  #stops .letter, .letter .art { width: 32px; height: 46px; }
   html { scroll-snap-type: y proximity; }
   html.gliding { scroll-snap-type: none; }
 }
@@ -253,5 +249,8 @@ dd { font-size: 20px; overflow-wrap: anywhere; margin-bottom: 10px; }
   .contact { padding-inline: 24px; }
   .contact dt { margin-inline: -24px; padding-inline: 24px; }
   #about { padding-top: 40px; }
-  h2 { font-size: 30px; }
+  body { font-size: 19px; }
+  h2 { font-size: 36px; }
+  h3 { font-size: 29px; }
+  #about-text { font-size: 20px; }
 }

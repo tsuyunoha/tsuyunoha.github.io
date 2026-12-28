@@ -28,22 +28,17 @@ const card = (work, text) => `
     </article>
   </div>`;
 
-// 拉桿：電腦上一朵花是一版（兩個作品），手機上一朵花是一個作品
+// 拉桿：一條線，頂部是小屋、底部是信箱。電腦上一個節點是一版（兩個作品），手機上一個節點是一個作品
 function showStops(text, pairs) {
-  const stop = (kind, target, picture, names) => `
-    <a class="${kind}" href="#${target}" aria-label="${names.join('、')}">
-      <span class="names">${names.map(name => `<span>${name}</span>`).join('')}</span>
-      <span class="art" data-art="${picture}"></span>
-    </a>`;
-  const short = work => work.short ?? work.name;
+  const stop = (kind, target, name, picture) => `
+    <a class="${kind}" href="#${target}" aria-label="${name}">${picture ? `<span class="art" data-art="${picture}"></span>` : ''}</a>`;
   const nav = document.getElementById('stops');
   nav.setAttribute('aria-label', text.stopsLabel);
   nav.innerHTML = [
-    '<div class="road down" data-art="roadDown"></div><div class="road across" data-art="roadAcross"></div>',
-    stop('house', 'top', 'house', [text.top]),
-    ...pairs.map((pair, i) => stop('pair', `works-${i + 1}`, `flower${i % 3}`, pair.map(short))),
-    ...text.works.map((work, i) => stop('one', `work-${work.image}`, `flower${i % 3}`, [short(work)])),
-    stop('letter', 'contact', 'mailbox', [text.bottom]),
+    stop('house', 'top', text.top, 'house'),
+    ...pairs.map((pair, i) => stop('pair', `works-${i + 1}`, pair.map(work => work.name).join('、'))),
+    ...text.works.map(work => stop('one', `work-${work.image}`, work.name)),
+    stop('letter', 'contact', text.bottom, 'mailbox'),
     '<div id="walker" data-art="walkers"></div>',
     '<svg id="mail" viewBox="0 0 24 17" aria-hidden="true"><path fill="#fffdf6" stroke="#c99660" d="M1 1h22v15H1z"/><path fill="none" stroke="#c99660" d="M1 1l11 9L23 1"/><path fill="#d5533f" d="M10 7h4v4h-4z"/></svg>',
   ].join('');

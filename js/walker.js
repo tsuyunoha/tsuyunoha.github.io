@@ -1,4 +1,4 @@
-// 拉桿上的小雞：沿著左邊的路走到現在看的地方，到頂部就回家，到底部就寄信
+// 拉桿上的小雞：沿著線走到現在看的地方，到頂部就回家，到底部就寄信
 const stops = document.getElementById('stops');
 let art;      // 牧場風格的小圖，日夜各一套，由 drawFarm 畫好
 let trip = 0; // 每次出發加一，舊的行程看到數字變了就停下來
@@ -22,11 +22,11 @@ function walkTo(link, atOnce) {
     const svg = box.querySelector('svg'), at = svg.getBoundingClientRect(), [x, y] = svg.dataset[name].split(',');
     return [at.left - base.left + at.width * x, at.top - base.top + at.height * y];
   };
+  // 小雞在線上停的位置：小屋的門前、節點上、信箱的前面，不擋住圖
   const road = to => {
-    const box = to.getBoundingClientRect(), y = box.top - base.top + box.height / 2;
-    if (wide) return [37, y + 14];
-    // 手機上信箱在路的盡頭，小雞停在它左邊，才不會擋住
-    return [box.left - base.left + (to.matches('.letter') ? 0 : box.width / 2), y + 16];
+    const box = to.getBoundingClientRect(), x = box.left - base.left, y = box.top - base.top;
+    if (!wide) return [to.matches('.letter') ? x - 8 : x + box.width / 2, y + box.height / 2 + 16];
+    return [base.width / 2, to.matches('.house') ? y + box.height + 16 : to.matches('.letter') ? y : y + box.height / 2 + 16];
   };
   const go = async ([x, y], size = 1) => {
     const from = now(), far = Math.hypot(x - from.e, y - from.f);
@@ -65,7 +65,7 @@ function walkTo(link, atOnce) {
       stops.classList.add('posting');
       if (!still) await mail.animate([
         { transform: `translate(${x}px, ${y - 24}px) scale(.4)`, opacity: 0 },
-        { transform: `translate(${(x + a) / 2}px, ${Math.min(y, b) - 44}px) rotate(200deg)`, opacity: 1, offset: .5 },
+        { transform: `translate(${wide ? x + 34 : (x + a) / 2}px, ${Math.min(y, b) - 44}px) rotate(200deg)`, opacity: 1, offset: .5 },
         { transform: `translate(${a}px, ${b}px) rotate(360deg) scale(.5)`, opacity: 1 },
       ], { duration: 800, easing: 'ease-in-out' }).finished;
       if (late()) return;
