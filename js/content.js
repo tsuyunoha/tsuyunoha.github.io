@@ -88,8 +88,6 @@ const CONTENT = {
         download: 'https://github.com/tsuyunoha/character-prompt-library/releases/download/v1.0.0/character-prompt-library-windows-x64.zip',
       },
     ],
-    notesLead: '平常的程式、遊戲與生活心得，寫在',
-    notesLink: '我的筆記網站',
 
     aboutTitle: '關於我',
     about: [
@@ -189,8 +187,6 @@ const CONTENT = {
         download: 'https://github.com/tsuyunoha/character-prompt-library/releases/download/v1.0.0/character-prompt-library-windows-x64.zip',
       },
     ],
-    notesLead: 'I write about coding, games and everyday life on',
-    notesLink: 'my notes site (in Chinese)',
 
     aboutTitle: 'About me',
     about: [

@@ -168,7 +168,6 @@ h3 span { display: inline-block; } /* 名稱只在空格處換行，不從連字
 .work-links span { color: var(--soft); }
 .tags { display: flex; flex-wrap: wrap; align-content: start; gap: 4px; margin-block: 0; padding: 0; list-style: none; }
 .tags li { padding: 0 7px; border: 1px solid; border-radius: 99px; font-size: 16px; line-height: 1.6; color: var(--soft); }
-.note { padding-bottom: 32px; }
 
 #about { background: var(--grass); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-content: center; align-items: start; gap: 40px 64px; padding-block: 56px 0; }
 #about { box-shadow: 0 40px 0 var(--grass); } /* 捲到底回彈時，下面露出來的也是草地 */
